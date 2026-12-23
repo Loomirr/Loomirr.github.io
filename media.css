@@ -1,0 +1,89 @@
+.library h2,.library-note strong{font-size:1.48cqw;font-weight:500;letter-spacing:.04em}
+.library .split-list{height:auto}
+.library .split-row{min-height:4.4cqw;height:auto;font-size:1.81cqw;padding:.45cqw .85cqw}
+.library .split-row small{margin-left:auto;padding:.1em .48em;background:#142e5129;border-radius:1em}
+.library-note .note-art:not(:empty){height:16cqw;background:linear-gradient(#112238da,#1b3c57);border-radius:.7cqw;overflow:hidden;box-shadow:0 .12cqw .2cqw #fff8,inset 0 .15cqw .5cqw #05182f;grid-template-rows:100%;grid-template-columns:100%;margin-bottom:1cqw}
+.library-cover{height:100%;width:100%;object-fit:contain}
+.library-note .split-icon{width:28%;height:auto}
+.library-note h2{margin:.25em 0}
+.library-note p{font-size:1.49cqw}
+.library-player{margin:auto;width:min(90vw,1100px);max-height:92vh;overflow:auto;border:1px solid #bedafb;background:linear-gradient(#346cab,#102945);box-shadow:0 15px 50px #0009;color:white;border-radius:16px;padding:0;font:18px/1.45 system-ui}
+.library-player::backdrop{background:#051021d9}
+.library-player header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px}
+.library-player h2{font-size:1.2em}
+.library-player button{padding:6px 18px;background:#133960;border-radius:1em}
+.library-player :is(video,img){display:block;object-fit:contain;width:100%;max-height:67vh;background:#07111f}
+.library-player p{padding:18px}
+@media(max-width:820px) and (orientation:portrait){
+ .library h2,.library-note strong,.library-note p{font-size:16px}
+ .library-note .note-art:not(:empty){height:44vw}
+}
+@media(max-width:820px) and (orientation:portrait){.leaf .library .split-row{min-height:48px;height:auto;font-size:18px;padding:8px 10px}.library .split-list{flex-shrink:0}}
+/* Blue glass Media blade */
+[data-view=lab] .leaf{
+ background:
+ radial-gradient(ellipse 47% 49% at 73% 62%,#9ddaff99,transparent 86%),
+ radial-gradient(ellipse 41% 36% at 19% 68%,#71c7ff9c,transparent 88%),
+ linear-gradient(127deg,#00447466 3%,transparent 39%,#dffaff1c 49%,transparent 58%),
+ linear-gradient(104deg,#104e81,#2588c8 27%,#48a6e6 64%,#2c8ad2);
+ color:#f2f9ff;text-shadow:0 .12em .13em #06345f91
+}
+#leaf-lab .topbar,#leaf-lab .actions{color:#f4f9ff}
+#leaf-lab .topbar{background:linear-gradient(#307fea 0%,#1555ad 36%,#042874 98%);box-shadow:inset 0 .1cqw .32cqw #e2fbff94,0 .1cqw .14cqw #a8ecffcf}
+#leaf-lab .actions{background:linear-gradient(#307ed6,#044bad 48%,#002467);box-shadow:inset 0 .1cqw .32cqw #dbfaff8c,0 -.08cqw .16cqw #bcf6ff9c}
+.library{gap:0}
+.library h2{padding:.6em .85em .45em;font-weight:400;background:linear-gradient(110deg,#0b4a80cc,#226da24d);border-radius:.62em .62em 0 0;box-shadow:inset 0 .08em .12em #cff6ff91}
+.library .split-list{border-top:.1em solid #b9ecff80;background:linear-gradient(105deg,#0b5fa26b,#389bd426);box-shadow:inset .08em 0 #b2f1ff73,inset -.08em 0 #b2f1ff73;padding:1.1cqw .75cqw 1.6cqw;border-radius:0 0 1.35cqw 1.35cqw;max-height:100%}
+.library .split-row{width:100%;color:#f4faff;box-shadow:0 .07cqw #cdf4ff91,0 .15cqw #105a9785;border:0;background:none;text-shadow:inherit}
+.library .split-row small{background:none;font-size:.95em;padding:0 .18em}
+.library .split-row span{flex:1;min-width:0}
+.library .split-icon{width:1.3em;height:1.3em;fill:currentColor;flex:none}
+#leaf-lab .library .split-row.chosen{
+ color:white;background:linear-gradient(110deg,#fff2,transparent 32%,#fff2 70%,transparent),linear-gradient(#b9ebff,#52aaf2 37%,#3c99e4 63%,#91d7ff);
+ box-shadow:inset 0 0 .2em .08em #efffff,0 .22em .36em #003362ba;
+ border-radius:.3em;z-index:1;text-shadow:0 .08em .12em #14467cab
+}
+.library-note strong{display:block;letter-spacing:0;font-weight:400}
+.library-note .note-art:not(:empty){border-radius:.25cqw;background:linear-gradient(#071e40,#0a2848);padding:0;box-shadow:0 .1cqw .18cqw #dbfaffb0,0 -.08cqw .12cqw #0a4268}
+@media(min-width:821px),(orientation:landscape){
+ #leaf-lab .topbar{height:9.4%;align-items:center;padding-bottom:0}
+ #leaf-lab h1{font-size:3cqw}
+ #leaf-lab .main{top:13.1%;bottom:18%;left:4.1cqw;right:4.1cqw;grid-template-columns:1fr 1.08fr;gap:1.95cqw}
+ #leaf-lab .actions{height:16.1%;font-size:2.08cqw;padding:0 3.7cqw}
+ #leaf-lab .legend-left>:first-child,#leaf-lab .legend-right>:first-child{margin:0}
+ #leaf-lab .legend-button{min-height:3.24cqw}
+ #leaf-lab .kb-hint{font-size:.78em}
+ .library h2{font-size:2.28cqw;padding:.24em .83em}
+ .library .split-row{height:auto;min-height:4.9cqw;font-size:2.02cqw;gap:.78em;padding:.42em .64em}
+ .library-note{border-left:.1cqw solid #0a598e7a;box-shadow:inset .09cqw 0 #dbf8ff73;padding:.8cqw .2cqw 0 1.8cqw}
+ .library-note .note-art:not(:empty){height:17.45cqw;margin-bottom:1.34cqw}
+ .library-note strong,.library-note p{font-size:1.91cqw}
+ .library-note h2{font-size:2.36cqw;line-height:1.2}
+}
+#leaf-lab .main,#leaf-lab .legend-button{color:#f4faff;text-shadow:0 .09em .13em #06234fb8}
+@media(min-width:821px),(orientation:landscape){
+ .strip:has([data-view=lab].selected){--outside-width:0.5cqw;--rail-width:3.1cqw}
+ .selected[data-view=lab]>.rail{flex-basis:0;visibility:hidden}
+ #leaf-lab .main{left:3.1cqw;right:4.8cqw}
+ .library-note{box-shadow:none;border:none;position:relative}
+ .library-note:before{content:'';position:absolute;left:0;top:0;height:54%;width:1px;background:#15669a;box-shadow:1px 0 #a6dcfa}
+ .library h2{font-size:2.39cqw}
+ .library-note strong,.library-note p{font-size:2.03cqw}
+ .library .split-row{font-size:2.13cqw}
+ #leaf-lab .actions{padding:0 3cqw}
+ #leaf-lab .legend-left,#leaf-lab .legend-right{display:grid;gap:.36cqw}
+}
+@media(min-width:821px),(orientation:landscape){
+ .selected[data-view=lab]>.rail{visibility:visible;opacity:0;pointer-events:none;overflow:hidden}
+ .strip:has([data-view=lab].selected) .near-side .rail-metal{filter:grayscale(1) brightness(1.09)}
+ .smoke .strip:has([data-view=lab].selected) .near-side .rail-metal{filter:grayscale(1) brightness(.65)}
+ #leaf-lab .actions{padding-inline:2.1cqw 4.2cqw}
+ #leaf-lab .legend-left .legend-button{justify-content:flex-start}
+ #leaf-lab .legend-right .legend-button{justify-content:flex-end}
+ .library .split-row{min-height:4.94cqw;font-size:2.23cqw}
+ .library .split-icon{width:1.34em;height:1.34em}
+ .library h2{font-size:2.45cqw}
+ .library-note h2{font-size:2.48cqw}
+ .library-note .note-art:not(:empty){height:17.46cqw}
+ .library-note .library-cover[src*="LoomSiteHeader"]{height:87%;object-fit:fill}
+}
