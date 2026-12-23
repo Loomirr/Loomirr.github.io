@@ -87,3 +87,11 @@
  .library-note .note-art:not(:empty){height:17.46cqw}
  .library-note .library-cover[src*="LoomSiteHeader"]{height:87%;object-fit:fill}
 }
+
+/* Keep long community video titles readable beside their artwork. */
+#leaf-lab .library:has(a[data-library]) .split-row{font-size:1.37cqw;min-height:3.6cqw;line-height:1.16}
+#leaf-lab .library:has(a[data-library]) + .library-note h2{font-size:1.94cqw}
+@media(max-width:820px) and (orientation:portrait){
+ #leaf-lab .library:has(a[data-library]) .split-row{font-size:16px;min-height:46px}
+ #leaf-lab .library:has(a[data-library]) + .library-note h2{font-size:20px}
+}

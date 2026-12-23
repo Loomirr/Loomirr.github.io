@@ -38,7 +38,12 @@ const mediaLibrary=(()=>{
  function preview(row,note){
    const m=items[+row.dataset.library],box=note.querySelector('.note-art');
    const data=m.back?groups[group]:m;
-   box.innerHTML=art(data.image,'library-cover')||symbol(data.icon||'U');
+   if(imageURL(data.image)){
+     const img=new Image();
+     img.alt='';img.className='library-cover';img.referrerPolicy='no-referrer';
+     img.onerror=()=>{if(box.contains(img))box.innerHTML=libraryIcon(data.icon||'U')};
+     box.replaceChildren(img);img.src=data.image;
+   }else box.innerHTML=libraryIcon(data.icon||'U');
    note.querySelector('strong').textContent=[data.type,data.source].filter(Boolean).join(' · ');
    note.querySelector('h2').textContent=data.title;
    note.querySelector('p').textContent=m.back?m.description:data.description||'';
