@@ -1,3 +1,4 @@
+const usage=window.loomirrUsage||{count(){},details(){},preview(){}};
 const strip=document.getElementById('strip'),finish=document.getElementById('finish'),reduce=matchMedia('(prefers-reduced-motion: reduce)');let selected, project=0, lastFocus=null;
 const siteData=window.LOOMIRR_PORTFOLIO;
 const sections=[...(siteData.theme?.showSpotlight&&siteData.optionalSpotlight?[siteData.optionalSpotlight]:[]),...siteData.blades];
@@ -111,7 +112,7 @@ function checkReleases(p){
   // Update actions only. Never restart a clip or reset the gallery.
   if(githubRepo(projects[project]).toLowerCase()===key)renderProjectActions(project);
   if(tour.open&&githubRepo(projects[tourIndex]).toLowerCase()===key)renderTourActions(projects[tourIndex]);
- }).catch(()=>{state.retry=Date.now()+60000}).finally(()=>{
+ }).catch(()=>{usage.count('release_error');state.retry=Date.now()+60000}).finally(()=>{
   clearTimeout(timer);releaseRequests.delete(key);
  });
 }
@@ -408,7 +409,7 @@ function showTour(i,n=0){
  checkReleases(p);
  if(!tour.open){
   if(liveSite&&!location.hash.startsWith('#project/'))history.pushState({gallery:true},'',location.href);
-  tour.showModal();syncPlayback();
+  tour.showModal();usage.details(p);syncPlayback();
  }
  tour.scrollTop=0;slideIndex=0;
  if(items.length)showSlide(n);else updateRoute();
@@ -668,7 +669,7 @@ function renderProjectActions(i){
 function pick(i){
  if(project===i&&preview.hasChildNodes())return;
  const changing=project!==i&&preview.hasChildNodes();
- if(changing)playSound('row');
+ if(changing){playSound('row');usage.preview(projects[i])}
  project=i;
  const p=projects[i];
  [...list.children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
@@ -727,6 +728,7 @@ function switchBlade(i,focus=false){
  const box=old.getBoundingClientRect();
  stopMotion();
  selected=i;
+ if(dir)usage.count('blade',sections[i].id,20);
  blades.forEach((b,k)=>{
    b.classList.toggle('selected',k===i);
    b.classList.toggle('far-side',k>i);
@@ -895,7 +897,7 @@ function openGuide(){
  if(guide.open||tour.open)return;
  lastFocus=document.activeElement;
  guide.querySelector('time').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
- guide.showModal();syncPlayback();
+ guide.showModal();usage.count('guide','site',10);syncPlayback();
  guide.querySelectorAll('nav button')[selected].focus({preventScroll:true});
  playSound('blade');
 }
@@ -1043,6 +1045,7 @@ function pressControl(el){
 }
 
 function runPad(key){
+ usage.count('gamepad');
  const player=document.querySelector('.library-player[open]');
  if(player){
   if(key==='b'||key==='start')player.close();

@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy · Loomirr</title>
+<style>body{font:18px/1.6 system-ui;color:#edf5ea;background:#18201d;max-width:670px;margin:6vh auto;padding:20px}a{color:#c7ef9a}button{padding:12px 18px;border-radius:10px;background:#c7ef9a;color:#18201d;font:inherit}</style>
+<a href="/">Back to Loomirr</a>
+<h1>Dashboard privacy</h1>
+<p>Cloudflare Web Analytics measures traffic and page performance. Loomirr also counts project selections, opens, link clicks, input methods and technical errors. The custom counters store only UTC daily totals by action and item. They do not store IP addresses, individual histories, keys pressed, controller IDs or error text. Totals are kept until deleted.</p>
+<p>Cloudflare processes network requests and uses IP addresses for temporary rate limiting. GitHub Pages hosts this website. GitHub checks release availability and YouTube serves video thumbnails. These services receive normal browser requests. This browser also remembers your audio settings and caches release availability.</p>
+<p>The custom counters honor Global Privacy Control and Do Not Track. This switch applies only to custom counters on this browser. It does not disable Cloudflare Web Analytics. Reload any already open dashboard tabs after changing it.</p>
+<button id="choice">Checking preference…</button>
+<p><a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a></p>
+<script>
+const btn=document.querySelector('#choice'),key='loomirr:optOut';
+function sync(){try{btn.textContent=localStorage.getItem(key)==='yes'?'Allow custom counters':'Turn off custom counters'}catch{btn.disabled=true;btn.textContent='Custom counters disabled'}}
+btn.onclick=()=>{localStorage.setItem(key,localStorage.getItem(key)==='yes'?'no':'yes');sync()};sync();
+</script></html>
