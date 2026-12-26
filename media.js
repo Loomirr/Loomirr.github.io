@@ -16,8 +16,15 @@ const mediaLibrary=(()=>{
      if(shots.length)albums.push({title:p.name,source:shots.length+' screenshots',image:shots[0].src,description:shots.map(x=>x.title).join(' · '),album:i,icon:'A'});
      if(p.video)clips.push({title:p.name,source:p.video.endsWith('.gif')?'Animation':'Video',description:'Select to play the full preview.',image:p.img,clip:p.video,icon:'V'});
    });
+   const news=window.homeStories.map((s,story)=>{
+     const album=projects.findIndex(p=>p.name===s.project);
+     const gallery=album<0?[]:slides(projects[album]);
+     const slide=gallery.findIndex(g=>g.title===s.slide);
+     return {...s,story,source:s.source||s.project,image:s.image||gallery[slide]?.src,
+       ...(slide>=0?{album,slide}:{})};
+   });
    groups=[
-    ['Announcements','N',feed.announcements,'Site news and project updates.'],
+    ['Announcements','N',news,'Site news and project updates.'],
     ['Project galleries','A',albums,'Select a project to browse its screenshots and captions.'],
     ['Video previews','V',clips,'Watch project intros and animations.'],
     ['Community features','U',feed.coverage,'Videos, articles and mod showcases featuring Loomirr.']
@@ -84,7 +91,8 @@ const mediaLibrary=(()=>{
    const m=items[+row.dataset.library];
    if(m.back)return back();
    if(m.children)return m.children.length?navigate(m.folder,1):viewer({...m,description:'No features have been posted yet.'});
-   if(m.album!==undefined)return showTour(m.album);
+   if(m.story!==undefined)dashboardPrefs.mark(m.story);
+   if(m.album!==undefined)return showTour(m.album,m.slide||0);
    viewer(m);
  });
  return {render,preview,back};

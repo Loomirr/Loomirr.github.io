@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' blob:; connect-src 'self' https://api.github.com https://cloudflareinsights.com https://loomirr-events.loomirr.workers.dev; frame-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loomirr · Selected software projects</title>
+<meta name="description" content="Explore the design of Batcomputer, VIce Studio and Lumiere, with annotated screenshots, documentation and public source code.">
+<meta property="og:title" content="Loomirr · Selected software projects">
+<meta property="og:description" content="C# and Rust desktop tools for game modding, save editing, audio and lighting.">
+<meta property="og:image" content="https://loomirr.dev/assets/LoomSiteHeader.png?v=0c756b400d">
+<meta property="og:image:alt" content="Loomirr wordmark over green light">
+<meta property="og:url" content="https://loomirr.dev/portfolio.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111714">
+<link rel="canonical" href="https://loomirr.dev/portfolio.html">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="alternate" type="application/rss+xml" href="updates.xml" title="Loomirr announcements">
+</head>
+<body>
+<header>
+ <a class="word" href="index.html"><img width="150" height="50" src="assets/loomirr-header-transparent.webp" alt="Loomirr dashboard"></a>
+ <nav aria-label="Portfolio"><a href="index.html">Dashboard</a><a href="https://github.com/Loomirr">GitHub ↗</a><button hidden id="print">Print / PDF</button></nav>
+</header>
+<main>
+ <section class="intro">
+  <div><p class="stamp">Loomirr &nbsp; / &nbsp; Selected work</p>
+  <h1>Desktop tools for<br> <em>games &amp; hardware.</em></h1>
+  <p>I build editors in C# and Rust. My focus is making complex changes easy to preview, compare and revise.</p></div>
+  <nav aria-label="Jump to project">
+    <a href="#batcomputer"><span>01</span>Batcomputer <small>C#</small></a>
+    <a href="#vice-studio"><span>02</span>VIce Studio <small>Rust</small></a>
+    <a href="#lumiere"><span>03</span>Lumiere <small>Rust</small></a>
+  </nav>
+ </section>
+ <article id="batcomputer">
+  <div>
+   <p class="stamp">01 &nbsp; / &nbsp; C# · .NET · Unreal Engine 5</p>
+   <h2>Batcomputer</h2>
+   <p>A Windows toolkit for building and packaging mods for LEGO Batman: Legacy of the Dark Knight.</p>
+   <h3>Separating appearance from gameplay</h3>
+   <p>A new suit can borrow one character’s abilities and another’s appearance. The workshop keeps those choices separate. Modders can swap meshes, inspect material slots and check a cape’s placement in 3D before building an installable ZIP.</p>
+   <div class="links"><a href="index.html#project/batcomputer/1">Gallery →</a><a href="https://github.com/Loomirr/Batcomputer">Source ↗</a><a href="https://loomirr.dev/Batcomputer/">Docs ↗</a></div>
+  </div>
+  <figure><a href="assets/9616519b5ef1ce19.webp"><img fetchpriority="high" src="assets/9616519b5ef1ce19.webp" alt="Batcomputer character workshop with an assembly list and 3D suit preview"></a><figcaption>Character workshop <span>01 / 03</span></figcaption></figure>
+ </article>
+ <article id="vice-studio">
+  <div>
+   <p class="stamp">02 &nbsp; / &nbsp; Rust · Windows</p>
+   <h2>VIce Studio</h2>
+   <p>A desktop editor for GTA VI Story Mode saves. These development screens may differ from the public release.</p>
+   <h3>Making the export boundary visible</h3>
+   <p>Editing one slot in a larger save makes it easy to lose track of what will change. The overview pairs character details with story progress. The active slot stays visible while editing, and changes export to a separate copy.</p>
+   <div class="links"><a href="index.html#project/vice-studio/6">Gallery →</a><a href="https://github.com/Loomirr/VIceStudio">Source ↗</a><a href="https://github.com/Loomirr/VIceStudio/releases">Releases ↗</a></div>
+  </div>
+  <figure><a href="assets/vice-studio-save-overview.webp"><img loading="lazy" src="assets/vice-studio-save-overview.webp" alt="VIce Studio showing Lucia and Jason side by side in the save overview"></a><figcaption>Save overview <span>02 / 03</span></figcaption></figure>
+ </article>
+ <article id="lumiere">
+  <div>
+   <p class="stamp">03 &nbsp; / &nbsp; Rust · Windows 11 · In development</p>
+   <h2>Lumiere</h2>
+   <p>A single workspace for audio routing, lighting and hardware monitoring.</p>
+   <h3>Designing for different hardware</h3>
+   <p>Devices have different lighting zones and controls. Lumiere lets users choose which devices share a scene, stack effects and preview their timing on a keyboard layout. A separate mixer keeps personal and stream levels independent.</p>
+   <div class="links"><a href="index.html#project/lumiere/4">Lighting gallery →</a><a href="index.html#project/lumiere/1">Audio mixer →</a></div>
+  </div>
+  <figure><a href="assets/e942f0b17a098155.webp"><img loading="lazy" src="assets/e942f0b17a098155.webp" alt="Lumiere lighting layers alongside a keyboard preview and effect editor"></a><figcaption>Lighting scene editor <span>03 / 03</span></figcaption></figure>
+ </article>
+</main>
+<footer><p>More from Loomirr</p><nav aria-label="More links"><a href="https://discord.gg/63v2KeR2b4">Discord ↗</a><a href="https://github.com/Loomirr">GitHub ↗</a><a href="updates.xml">RSS</a><a href="privacy.html">Privacy</a></nav></footer>
+<script src="portfolio.js"></script>
+</body></html>

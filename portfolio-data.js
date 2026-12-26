@@ -4,6 +4,7 @@ window.LOOMIRR_PORTFOLIO = {
     "loomirr/vicestudio": true
   },
   "theme": {
+    "startBlade": "news",
     "sweepMs": 167,
     "settleMs": 33,
     "revealMs": 134,
@@ -64,13 +65,19 @@ window.LOOMIRR_PORTFOLIO = {
       "icon": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-8 8c1-5 4-7 8-7s7 2 8 7",
       "eyebrow": "Independent developer",
       "heading": "Loomirr",
-      "noteTitle": "Studying Programming and Data Science.",
-      "text": "I build desktop tools and game mods. You can navigate this dashboard with a keyboard or controller. Press a controller button to connect.",
+      "noteTitle": "Desktop software and game tools",
+      "text": "I build tools for game modding, save editing and PC hardware. Browse the project library with your keyboard or connect a controller and press any button.",
       "actions": [
         {
           "label": "Project Library",
           "blade": "work",
           "icon": "P"
+        },
+        {
+          "label": "Portfolio",
+          "href": "portfolio.html",
+          "icon": "R",
+          "details": "Read project notes, compare technology choices and find source code in a print-friendly view."
         },
         {
           "label": "Media library",
@@ -111,6 +118,10 @@ window.LOOMIRR_PORTFOLIO = {
       "type": "projects",
       "contentCaption": "Available Content",
       "actions": []
+    },
+    {
+      "id": "news", "type": "news", "title": "Announcements", "label": "Announcements",
+      "tone": 28, "color": "#be591c", "icon": "M3 8h4l13-5v18L7 16H3z"
     },
     {
       "id": "links",

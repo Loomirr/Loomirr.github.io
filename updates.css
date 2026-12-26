@@ -1,0 +1,62 @@
+/* Dashboard additions */
+.news-tools{display:flex;align-items:center;gap:1cqw;font-size:1.48cqw}
+.news-tools a,.guide-extras>*{display:flex;align-items:center;justify-content:center;gap:.55em;padding:.28em .84em;border-radius:1em;background:linear-gradient(#ffffff40,#0002);box-shadow:inset 0 1px #fff8,0 1px 3px #37160077}
+.news-tools a:hover,.news-tools a:focus-visible{background-color:#ffffff30}
+.news-tools a{margin-bottom:.15cqw}
+#unread{font-size:.9em;color:#ffedc9}
+.bulletin .fresh small:after{content:"";display:inline-block;width:.58em;height:.58em;vertical-align:.08em;background:radial-gradient(circle at 35% 20%,#fff,#d6ff46 38%,#679507);border-radius:100%;box-shadow:0 0 .25em #daf461,0 1px .15em #291400;margin-left:.58em}
+#leaf-news .bulletin .chosen{color:#342000;text-shadow:0 1px 1px #fff6;background:linear-gradient(#fffc,#ffd797e6 13%,#ffbf71d9 96%,#fff9)}
+#leaf-news .bulletin .chosen small{color:#533005}
+#leaf-news .newsart{overflow-y:auto;scrollbar-width:thin}
+#leaf-news .newsart .note-art{border-radius:.96cqw;overflow:hidden}
+#leaf-news .newsart .note-art:not(.banner) img{object-fit:contain}
+#leaf-news .newsart p{line-height:1.29}
+.guide-extras{display:flex;gap:.5em;margin:.4em 0}
+.guide-extras>*{flex:1;font-size:.81em;color:#402600;min-height:2em;box-shadow:inset 0 1px 4px #804300ad,0 1px 1px #fffa}
+#guide .guide-extras>*:focus-visible,#guide nav button:focus-visible{outline:2px solid #4e3508;outline-offset:-2px}
+@media (min-width:821px), (orientation:landscape) {
+ #guide .guide-profile{margin:.62cqw 0 .65cqw;padding:.4cqw .64cqw;font-size:1.56cqw}
+ #guide .guide-profile .avatar{width:4cqw}
+ #guide .guide-choices nav{max-height:14cqw}
+ #guide .guide-choices nav button{line-height:1.55;font-size:1.68cqw}
+ #guide .guide-extras{margin:.38cqw 0}
+ #guide .guide-link{height:3.8cqw}
+ #guide .guide-link img{height:100%;max-height:3.8cqw}
+ #guide .guide-tools{margin:.42cqw 0}
+ #guide .music-level{margin:0}
+}
+#help{box-sizing:border-box;max-height:88svh;width:min(93vw,540px);padding:0 0 1em;background:linear-gradient(110deg,#3b3930,#212021);color:#f9f6ed;border:1px solid #faf5d990;box-shadow:0 6px 30px #130e01aa;border-radius:17px;font:16px/1.42 Bahnschrift,system-ui;overscroll-behavior:contain}
+#help::backdrop{background:#100f0ab5}
+#help header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;padding:.6rem 1.2rem;background:linear-gradient(#ffc740,#ed980e);color:#342108}
+#help section{margin:1em 1.3em;border-bottom:1px solid #fff3;padding-bottom:.8em}
+#help section:last-child{border:0;margin-bottom:0}
+#help h2,#help h3{margin:0;font-weight:500}
+#help h3{color:#ffdf94}
+#help p{margin:.55em 0;color:#f1eddf}
+#help section div{display:flex;gap:.5em;flex-wrap:wrap}
+#help button,#help a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:.65em;background:linear-gradient(#fffef5,#c8c5ba);color:#252621;padding:.5em .85em}
+#help button[aria-pressed=true]{background:linear-gradient(#e4ff98,#9ac640)}
+#help button:disabled{opacity:.55}
+#help :focus-visible{outline:3px solid #fff183;outline-offset:2px;scroll-margin-block:85px}
+@media(max-width:820px) and (orientation:portrait),(max-height:500px) and (pointer:coarse){
+ .news-tools{font-size:14px;gap:6px}
+ .news-tools a{padding:0 .55em;min-height:40px}
+ .guide-extras>*{min-height:44px}
+}
+@media(max-width:380px){#unread{display:none}}
+.calm *,.calm *::after,.calm *::before{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}
+
+.pad-nav #help :focus{outline:3px solid #fff183;outline-offset:2px}
+.content-caption{max-width:22cqw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+@media(min-width:1001px){
+ .bulletin .split-row:not(.chosen){background:linear-gradient(90deg,#62250580,#53220873);text-shadow:0 1px 3px #381304}
+ #leaf-news .newsart p,#leaf-news .newsart h2{text-shadow:0 1px 3px #371806,0 1px 5px #411600}
+}
+
+#startup{position:fixed;z-index:99;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:radial-gradient(ellipse at 50% 10%,#294431,#111713 70%);color:#f2f5eb}
+#startup a{color:#c3f188;padding:12px;border:1px solid #c3f18855;border-radius:12px}
+body:has(#startup) .shell{visibility:hidden}
+.content-menu .content-caption{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:820px) and (orientation:portrait),(max-height:500px) and (pointer:coarse){
+ .content-menu .content-caption{display:none}
+}

@@ -719,3 +719,36 @@ body:not(.with-pad) .legend-button[data-legend=back] span{opacity:1}
  .music-level{height:40px;font-size:14px;margin-bottom:8px;border-radius:7px}
  .guide-choices{max-height:calc(78% - 95px);overflow:auto}
 }
+
+/* Announcements */
+@media not all and (max-width:820px) and (orientation:portrait){
+
+#tab-news span{font-size:1.72cqw}
+#leaf-news .main{grid-template-columns:.94fr 1.1fr;grid-template-rows:1fr 5cqw;gap:1.2cqw 2.2cqw;top:15%;bottom:17%;color:#fff4df;text-shadow:0 .11cqw .18cqw #542100}
+.bulletin{border:0;padding-bottom:.6cqw}
+.bulletin .split-row{width:100%;text-align:left;height:7.55cqw;display:flex;align-items:center;gap:.95cqw;font-size:1.67cqw;box-shadow:inset 0 -.12cqw #69300d88,0 .1cqw #fffa;padding:.48cqw .72cqw}
+.bulletin .chosen{background:linear-gradient(#fff8,#ffdc9166 10%,#ffd17588 95%,#fff9);box-shadow:inset 0 0 .4cqw #fff,0 .4cqw .6cqw #53220499}
+.bulletin img{width:8cqw;height:4.85cqw;object-fit:cover;box-shadow:0 0 0 .13cqw #fff8,0 .2cqw .5cqw #421d00}
+.bulletin small{display:block;font-size:1.15cqw;color:#ffe5b9;margin-bottom:.2cqw}
+.bulletin [data-jump] img{object-fit:contain;background:#052405}.newsart img{width:100%;display:block;border-radius:.95cqw;box-shadow:0 .25cqw .6cqw #4f2100,0 0 0 .15cqw #ffe8ac}
+.newsart h2{font-size:2.35cqw;font-weight:400;margin:.9cqw 0 .45cqw;border-bottom:.15cqw groove #ffdd9977;padding-bottom:.38cqw}
+.newsart p{font-size:1.78cqw;line-height:1.36;margin:0}
+
+#leaf-news .note-art{height:16cqw;display:block;padding:0}
+#leaf-news .banner{height:11cqw}
+#leaf-news .note-art img{height:100%;object-fit:contain;background:#111521}
+#leaf-news .banner img{object-fit:cover}
+#leaf-news .library-tray{font-size:1.85cqw}
+}
+@media(max-width:820px) and (orientation:portrait){
+ .strip .blade .rail{flex:1 1 0;padding-inline:1px}
+ .strip .blade .rail span{font-size:clamp(11px,3.45vw,16px)}
+ #tab-news span{font-size:0}
+ #tab-news span:after{content:"News";font-size:clamp(11px,3.45vw,16px)}
+ .bulletin .split-row{width:100%;text-align:left;gap:12px;padding:6px 8px;min-height:60px;font-size:17px}
+ .bulletin small{display:block;font-size:13px;opacity:.88}
+ .bulletin img{width:78px;height:46px;object-fit:contain;background:#122015;border-radius:4px}
+ #leaf-news .note-art{padding:0;height:auto}
+ .newsart img{width:100%;max-height:26vh;object-fit:contain;border-radius:8px}
+ #leaf-news .library-tray{display:flex;font-size:16px;align-items:center}
+}

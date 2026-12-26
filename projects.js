@@ -4,7 +4,7 @@ window.LOOMIRR_PORTFOLIO.projects = [
     "tag": "Tool for UE5",
     "icon": "BC",
     "repo": "Batcomputer",
-    "copy": "A tool made for creating mods such as new suits, characters, vehicles for LEGO Batman: Legacy of the Dark Knight.",
+    "copy": "Build LEGO Batman: Legacy of the Dark Knight mods in a Windows toolkit. Work with suits, characters and vehicle assets, then package your changes for installation.",
     "img": "assets/d78b3cfcecec2baf.webp",
     "badge": "WINDOWS",
     "notes": "The gameplay donor determines how a suit plays. The visual base determines how it looks. The workshop lets you adjust them independently.",
@@ -29,25 +29,35 @@ window.LOOMIRR_PORTFOLIO.projects = [
         "src": "assets/1600b0dc12813ce0.webp",
         "title": "Packaging a mod",
         "caption": "Choose which suits belong in the release, check the build output, then create an installable ZIP. Building new assets requires a local game installation and Unreal Engine 5.6."
+      },
+      {
+        "src": "assets/batcomputer-material-templates.webp",
+        "title": "Material templates",
+        "caption": "Browse material templates by kind before applying one to a suit."
+      },
+      {
+        "src": "assets/batcomputer-part-inspector.webp",
+        "title": "Native part inspector",
+        "caption": "Inspect the materials assigned to a native suit part while setting up a replacement."
       }
     ]
   },
   {
     "name": "VIce Studio",
-    "tag": "GTA 6 Save editor",
+    "tag": "GTA VI save editor",
     "icon": "VI",
     "repo": "VIceStudio",
-    "copy": "VIce Studio is a desktop save editor for GTA VI Story Mode. Customize cars, build outfits with NPC clothing and jewelry, swap character looks, and edit stats. Back up your saves and export a single slot while keeping the rest intact.",
+    "copy": "Edit GTA VI Story Mode saves in a desktop workspace. Browse outfits and character looks, compare garage options and export changes to a separate copy.",
     "badge": "DESKTOP",
     "cover": [
       "VIce",
       "STUDIO"
     ],
-    "notes": "Explore the screenshots to see Lucia's weapon loadout and hairstyle options, then compare paint colors and performance ratings for the Chavos XS.",
-    "img": "assets/1ddb8643969a86cb.webp",
+    "notes": "Start with the save overview or explore the garage, character presets and wardrobe in the gallery.",
+    "img": "assets/vice-studio-wordmark.webp",
     "video": "assets/2ffe60662aa83d05.mp4",
     "silent": true,
-    "thumbnail": "assets/94af372f7b03525e.webp",
+    "thumbnail": "assets/vice-studio-icon.webp",
     "coverColor": "#302e52",
     "fit": "contain",
     "summary": "Edit a GTA VI Story Mode save. Repaint a vehicle, assemble an outfit from NPC clothing, or review story stats. Export a single slot to a separate copy.",
@@ -64,9 +74,9 @@ window.LOOMIRR_PORTFOLIO.projects = [
         "caption": "Browse hairstyles and colors for Lucia. Braided Cornrows and Ash Blonde are selected here."
       },
       {
-        "src": "assets/411f05cc71b37f93.webp",
+        "src": "assets/vice-studio-garage-itali-rsx.webp",
         "title": "Garage respray",
-        "caption": "Compare paint colors, finishes and window tints. This Chavos XS wears Fossil with a gloss finish."
+        "caption": "Compare paint colors, finishes and window tints on the Itali RSX while keeping the rest of the vehicle inventory in view."
       },
       {
         "src": "assets/d5527cc67caf9581.webp",
@@ -77,12 +87,32 @@ window.LOOMIRR_PORTFOLIO.projects = [
         "src": "assets/b68e1ddf2615ab99.webp",
         "title": "VIce Studio home",
         "caption": "Open a save, scan a folder or try a practice save from the Cortez home screen."
+      },
+      {
+        "src": "assets/vice-studio-save-overview.webp",
+        "title": "Save overview",
+        "caption": "Review Lucia and Jason side by side, check story progress and see which slot is open before making changes."
+      },
+      {
+        "src": "assets/vice-studio-npc-looks.webp",
+        "title": "NPC looks",
+        "caption": "Browse character presets and compare an NPC look in the context of the current save."
+      },
+      {
+        "src": "assets/vice-studio-clothing-catalogue.webp",
+        "title": "Clothing catalogue",
+        "caption": "Filter the item catalogue by category and inspect the clothing and accessory thumbnails."
+      },
+      {
+        "src": "assets/vice-studio-saved-outfits.webp",
+        "title": "Saved outfits",
+        "caption": "Review a saved outfit and its individual pieces before applying it to a character."
       }
     ]
   },
   {
     "name": "Lumiere",
-    "tag": "Lighting and Audio application",
+    "tag": "Lighting and audio",
     "icon": "LU",
     "repo": "",
     "copy": "A lightweight Windows 11 app for RGB lighting, audio mixing, and hardware monitoring, built in Rust.",
@@ -120,6 +150,16 @@ window.LOOMIRR_PORTFOLIO.projects = [
         "src": "assets/e942f0b17a098155.webp",
         "title": "Lighting",
         "caption": "Layer Comet, Stars and Wave effects and preview the colors across your keyboard and other connected devices."
+      },
+      {
+        "src": "assets/lumiere-dashboard.webp",
+        "title": "Dashboard",
+        "caption": "See active audio channels, a lighting preview and system readings together on the dashboard."
+      },
+      {
+        "src": "assets/lumiere-cooling.webp",
+        "title": "Cooling",
+        "caption": "Review sensor readings and use the curve editor to adjust cooling on supported hardware."
       }
     ]
   }

@@ -1,0 +1,216 @@
+/* Keep the five blades within reach while reading on a touch screen. */
+@media (max-width:820px) and (orientation:portrait),
+       (max-width:1000px) and (max-height:500px) and (orientation:landscape) and (pointer:coarse) {
+  body { display:block; }
+  .shell { width:100%; }
+  .device,.strip { overflow:clip; }
+
+  .strip {
+    padding:0 max(0px,env(safe-area-inset-right)) 0 max(0px,env(safe-area-inset-left));
+    height:auto;
+    min-height:100svh;
+    flex-wrap:wrap;
+    align-content:start;
+    touch-action:pan-y pinch-zoom;
+    font-size:16px;
+  }
+  .strip :is(.rail-metal,.runner),.strip::after,.rotate-hint { display:none; }
+  .strip .blade { display:contents; }
+  .strip .blade > .rail {
+    order:-1;
+    position:sticky;
+    top:env(safe-area-inset-top,0px);
+    left:auto;
+    z-index:35;
+    flex:1 1 0;
+    min-width:0;
+    height:48px;
+    padding-inline:3px;
+    visibility:visible;
+    opacity:1;
+    pointer-events:auto;
+    border-radius:9px 9px 0 0;
+    background:linear-gradient(#d5d6d0,#f3f3ed 22%,#c1c1bc 56%,#a5aaa5);
+    box-shadow:inset 0 1px #fff9,inset -1px 0 #0005,0 2px 4px #0004;
+  }
+  .strip .blade.selected > .rail { background:linear-gradient(var(--body),var(--shade)); }
+  .strip .rail span {
+    display:block;
+    position:static;
+    writing-mode:horizontal-tb;
+    text-transform:none;
+    transform:none;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+    color:#232621;
+    font:600 clamp(12px,3.4vw,16px)/1.25 system-ui,sans-serif;
+  }
+  .strip .selected .rail span { color:white; text-shadow:0 1px 3px #14270c; }
+  .strip .rail:focus-visible { box-shadow:inset 0 0 0 3px #fff4b5,inset 0 0 0 5px #192519; }
+  .strip #tab-news span { font-size:0; }
+  .strip #tab-news span::after { content:"News"; font-size:clamp(12px,3.4vw,16px); }
+
+  .strip .leaf { flex:1 0 100%; margin:0; min-height:calc(100svh - 48px); }
+  .leaf .leaf-inner { height:auto; min-height:inherit; display:flex; flex-direction:column; }
+  .leaf .topbar {
+    position:relative;
+    inset:auto;
+    flex:none;
+    min-height:56px;
+    height:auto;
+    margin:8px 3% 0;
+    padding:4px 4%;
+    align-items:center;
+    border-radius:7px 7px 16px 16px;
+  }
+  .leaf .topbar h1 { font-size:clamp(20px,5vw,24px); transform:none; }
+  .leaf .topbar :is(a,button) { display:inline-flex; align-items:center; min-height:44px; }
+  .leaf :is(a,button,input,[tabindex]) {
+    scroll-margin-block:calc(54px + env(safe-area-inset-top,0px)) 12px;
+  }
+  .strip .leaf .main {
+    position:relative;
+    inset:auto;
+    flex:1 0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    width:min(calc(100% - 32px),680px);
+    margin:14px auto 20px;
+    text-shadow:none;
+  }
+
+  .leaf .project-selector { display:contents; }
+  .leaf .project-next { display:none; }
+  .leaf .menu { max-height:240px; overscroll-behavior-y:contain; }
+  .leaf .project-selector .menu .row { min-height:56px; height:auto; }
+  .leaf .preview { order:1; gap:12px; }
+  .leaf .preview-copy { font-size:16px; line-height:1.4; overflow:visible; }
+  .leaf .shots-label { order:2; font-size:16px; }
+  .leaf .project-shots {
+    order:3;
+    gap:8px;
+    padding:6px;
+    touch-action:pan-x pan-y;
+    scroll-snap-type:x proximity;
+  }
+  .leaf .project-shots button {
+    width:calc((100% - 16px)/3);
+    height:auto;
+    min-height:44px;
+    aspect-ratio:16/10;
+    scroll-snap-align:start;
+  }
+  .leaf .content-options { gap:8px 12px; flex-wrap:wrap; }
+  .leaf .content-options .go { min-height:44px; font-size:15px; }
+
+  .leaf .split-note,.leaf .story,.leaf .split-menu { font-size:17px; }
+  .leaf .split-note h2 { font-size:22px; margin:8px 0; }
+  .leaf .split-list { height:auto; }
+  .leaf .split-row { min-height:50px; height:auto; gap:10px; font-size:17px; padding:8px; }
+  .leaf .split-row img { flex-shrink:0; }
+  #leaf-news .split-row:not(.chosen),#leaf-news .newsart {
+    color:#fff6e7;
+    text-shadow:0 1px 2px #3b1609;
+    background:linear-gradient(135deg,#3a1b11bf,#36170bb3);
+    border-radius:8px;
+  }
+  #leaf-news .newsart { padding:10px; }
+  #leaf-news .newsart p { font-size:16px; line-height:1.45; }
+  #leaf-news .note-art { display:block; height:auto; min-height:0; padding:0; }
+  #leaf-news .note-art img {
+    display:block;
+    width:100%;
+    height:auto;
+    max-height:min(40svh,270px);
+    object-fit:contain;
+    border-radius:6px;
+    box-shadow:none;
+  }
+  #leaf-news .bulletin .split-row { margin-bottom:4px; }
+  .leaf .library-tray { display:flex; align-items:center; width:96%; min-height:48px; }
+  .leaf .library-tray span { line-height:1.2; }
+  .library-note::before { content:none; }
+  #leaf-lab .library h2 { font-size:19px; }
+  #leaf-lab .library-note :is(p,strong) { font-size:16px; }
+  #leaf-lab .library-note .note-art:not(:empty) { height:min(44vw,270px); }
+  #leaf-lab .library:has(a[data-library]) .split-row { font-size:16px; min-height:48px; }
+
+  .strip .leaf .actions {
+    position:relative;
+    inset:auto;
+    flex:none;
+    height:auto;
+    min-height:56px;
+    padding:6px 6% max(8px,env(safe-area-inset-bottom));
+    font-size:15px;
+  }
+  .strip .leaf .legend-button { min-height:44px; gap:6px; }
+  #tour header {
+    position:sticky;
+    top:0;
+    z-index:2;
+  }
+  #tour :is(header,footer) :is(button,a),.library-player header button { min-height:44px; min-width:44px; }
+  #tour a:focus-visible,#tour button:focus-visible,.library-player button:focus-visible {
+    outline:2px solid #fff9c1;
+    outline-offset:-3px;
+  }
+
+  #guide { width:min(100vw,560px); height:min(96svh,660px); aspect-ratio:auto; }
+  #guide .drawer {
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    padding:0 10% 0 6%;
+    font-size:16px;
+    clip-path:none;
+    border-radius:10px;
+  }
+  #guide .drawer header,#guide .drawer form {
+    flex:none;
+    position:static;
+    min-height:45px;
+    height:auto;
+    margin:0 -8% 0 -7%;
+    padding:4px 7%;
+    align-items:center;
+    border-radius:0;
+  }
+  #guide .drawer form { width:auto; justify-content:space-between; }
+  #guide .drawer form button { min-height:44px; }
+  #guide .guide-profile { flex:none; margin:6px 0; }
+  #guide .guide-choices {
+    flex:1 1 auto;
+    min-height:0;
+    max-height:none;
+    padding-bottom:8px;
+    overflow:auto;
+    overscroll-behavior:contain;
+  }
+  #guide .guide-choices nav { max-height:none; overflow:visible; }
+  #guide .guide-choices :is(button,a) { min-height:44px; }
+  #guide .guide-choices :is(button,a):focus-visible { outline:2px solid #6f4300; outline-offset:-3px; }
+  #guide .guide-tools button { font-size:14px; white-space:normal; line-height:1.15; padding:4px; }
+  .guide-extras { display:flex; gap:8px; margin:6px 0; }
+  #guide .guide-extras>* { flex:1 1 0; }
+  #guide .guide-spine { right:0; width:6%; height:65%; top:15%; font-size:13px; }
+  #guide .track-credit { position:static; width:auto; font-size:12px; margin:6px 0; }
+  #guide .track-credit a { display:inline-block; padding:6px 0; min-height:0; }
+}
+
+/* Rotated phones keep two columns and a scrollable page instead of scaling down the TV layout. */
+@media (max-width:1000px) and (max-height:500px) and (orientation:landscape) and (pointer:coarse) {
+  .strip .leaf .main { display:grid; grid-template-columns:1fr 1.12fr; align-items:start; }
+  .leaf .main:has(.project-selector) { grid-template-rows:auto auto auto; }
+  .project-selector .menu { grid-row:1; }
+  .leaf .preview { grid-column:2; grid-row:1 / 4; }
+  .leaf .project-shots { grid-column:1; }
+  .leaf .shots-label { grid-column:1; }
+  .leaf .split-note { overflow:visible; }
+  #leaf-news .bulletin img { width:72px; height:42px; }
+  #leaf-news .bulletin small { font-size:13px; }
+  .leaf .library-tray { margin:0; width:100%; }
+  #guide .guide-profile { display:none; }
+}
