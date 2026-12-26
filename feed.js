@@ -4,7 +4,7 @@ window.mediaFeed = {
       "title": "Loomirr.dev is live",
       "source": "Site news",
       "image": "assets/LoomSiteHeader.png",
-      "description": "Browse the projects, play their previews and open a gallery. Connect a controller and press any button to switch the on-screen prompts."
+      "description": "Explore the project library, browse screenshots and watch community videos. Plug in a controller and press any button to get started."
     }
   ],
   "coverage": [
@@ -71,26 +71,5 @@ window.homeStories = [
     "source": "Site news",
     "image": "assets/LoomSiteHeader.png",
     "description": "Explore the project library, browse screenshots and watch community videos. Plug in a controller and press any button to get started."
-  },
-  {
-    "id": "character-workshop",
-    "project": "Batcomputer",
-    "slide": "Character workshop",
-    "title": "Character workshop",
-    "description": "See how the workshop pairs a character preview with the parts list. Switch a cape or a suit and inspect the result in 3D."
-  },
-  {
-    "id": "inside-the-garage",
-    "project": "VIce Studio",
-    "slide": "Garage respray",
-    "title": "Inside the garage",
-    "description": "Try a new finish on the Itali RSX. Browse the gallery for a closer look at the save overview, wardrobe and character presets."
-  },
-  {
-    "id": "lighting",
-    "project": "Lumiere",
-    "slide": "Lighting",
-    "title": "Lighting preview",
-    "description": "See how Comet, Stars and Wave layer together across a keyboard and connected devices."
   }
 ];

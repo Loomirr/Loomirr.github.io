@@ -23,7 +23,7 @@ const dashboardPrefs = (() => {
      const story=stories[+row.dataset.news],fresh=!seen.has(story.id);
      if(fresh)count++;
      row.classList.toggle('fresh',state.notify&&fresh);
-     row.setAttribute('aria-label',[story.source||story.project,story.title,state.notify&&fresh?'New':''].filter(Boolean).join(', '));
+     row.setAttribute('aria-label',[story.source||story.project,story.title,row.hasAttribute('data-watch')?'Watch video':'',state.notify&&fresh?'New':''].filter(Boolean).join(', '));
    }
    if($('unread')){
      $('unread').textContent=count+' new';

@@ -53,7 +53,8 @@ const mediaLibrary=(()=>{
    }else box.innerHTML=libraryIcon(data.icon||'U');
    note.querySelector('strong').textContent=[data.type,data.source].filter(Boolean).join(' · ');
    note.querySelector('h2').textContent=data.title;
-   note.querySelector('p').textContent=m.back?m.description:data.description||'';
+   if(m.story!==undefined)storyPreview(note,m,()=>row.click());
+   else note.querySelector('p').textContent=m.back?m.description:data.description||'';
    note.scrollTop=0;
    const scroller=row.parentElement;
    if(row.offsetTop<scroller.scrollTop)scroller.scrollTop=row.offsetTop;
@@ -72,18 +73,67 @@ const mediaLibrary=(()=>{
    if(group===null||!currentBlade().querySelector('.library'))return false;
    navigate(null,group);return true;
  }
+ function storyPreview(note,story,open){
+   note.querySelector('p').replaceChildren(LoomirrNews.render(story.description));
+   if(!LoomirrNews.parseVideo(story.video))return;
+   const button=document.createElement('button');
+   button.className='watch-cover';
+   button.setAttribute('aria-haspopup','dialog');
+   button.setAttribute('aria-label','Watch video · '+story.title);
+   button.onclick=open;
+   note.querySelector('.note-art').append(button);
+ }
+ function storyVideo(dialog,video,title){
+   dialog.classList.add('story-player');
+   if(video.type==='youtube'){
+     // Route only an explicit playback request to the embedded player.
+     const frame=document.createElement('iframe');
+     frame.title=title;
+     frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+     frame.referrerPolicy='strict-origin-when-cross-origin';
+     frame.allowFullscreen=true;
+     frame.src=video.embed+'&autoplay=1';
+     const link=document.createElement('a');
+     link.href=video.url;
+     link.target='_blank';link.rel='noopener noreferrer';
+     link.textContent='Watch on YouTube ↗';
+     dialog.append(frame,link);
+   }else{
+     const file=document.createElement('video');
+     file.controls=true;file.playsInline=true;file.autoplay=true;
+     file.src=video.url;
+     dialog.append(file);
+   }
+ }
  function viewer(m){
    const dialog=document.createElement('dialog');
    dialog.className='library-player';dialog.setAttribute('aria-label',m.title);
-   const video=m.clip&&!isGif(m.clip);
+   const video=LoomirrNews.parseVideo(m.video);
    const src=imageURL(m.clip||m.image);
-   dialog.innerHTML='<header><h2>'+h(m.title)+'</h2><button>Back</button></header>'+
-    (src?(video?'<video controls autoplay playsinline muted src="'+h(src)+'"></video>':'<img alt="" src="'+h(src)+'">'):'')+
-    (!m.clip?'<p>'+h(m.description||'')+'</p>':'');
+   dialog.innerHTML='<header><h2>'+h(m.title)+'</h2><button>Back</button></header>';
+   if(video)storyVideo(dialog,video,m.title);
+   else if(src){
+     const clip=m.clip&&!isGif(m.clip);
+     const media=document.createElement(clip?'video':'img');
+     if(clip){media.controls=true;media.playsInline=true;media.muted=true;media.autoplay=true}
+     else media.alt='';
+     media.src=src;dialog.append(media);
+   }
+   if(!m.clip){
+     const text=document.createElement('p');
+     text.append(LoomirrNews.render(m.description));
+     dialog.append(text);
+   }
    document.body.append(dialog);
    dialog.querySelector('button').onclick=()=>dialog.close();
-   dialog.onclose=()=>{dialog.querySelector('video')?.pause();dialog.remove();syncPlayback()};
+   dialog.onclose=()=>{
+     dialog.querySelector('video')?.pause();
+     dialog.remove();
+     syncPlayback();
+     if(video)ambience();
+   };
    dialog.showModal();syncPlayback();
+   if(video)ambience();
  }
  document.addEventListener('click',e=>{
    const row=e.target.closest('button[data-library]');
@@ -92,8 +142,8 @@ const mediaLibrary=(()=>{
    if(m.back)return back();
    if(m.children)return m.children.length?navigate(m.folder,1):viewer({...m,description:'No features have been posted yet.'});
    if(m.story!==undefined)dashboardPrefs.mark(m.story);
-   if(m.album!==undefined)return showTour(m.album,m.slide||0);
+   if(m.album!==undefined&&!LoomirrNews.parseVideo(m.video))return showTour(m.album,m.slide||0);
    viewer(m);
  });
- return {render,preview,back};
+ return {render,preview,back,storyPreview,viewer};
 })();

@@ -169,15 +169,18 @@ function splitContent(blade){
 }
 
 function newsMenu(){
+ const solo=window.homeStories.length===1;
  const rows=window.homeStories.map((story,i)=>{
    const index=projects.findIndex(p=>p.name===story.project);
    const gallery=projects[index]?.gallery||[];
    const n=gallery.findIndex(s=>s.title===story.slide);
    const img=story.image||gallery[n]?.src;
    const target=n>=0?'data-gallery="'+index+'" data-slide="'+n+'"':'data-jump="'+workIndex+'"';
-   return '<button class="split-row" data-news="'+i+'" '+target+'><img alt="" src="'+h(img)+'"><span><small>'+h(story.source||story.project)+'</small>'+h(story.title)+'</span></button>';
+   const video=LoomirrNews.parseVideo(story.video);
+   const label=h(story.source||story.project);
+   return '<button class="split-row" data-news="'+i+'" '+target+(video?' data-watch aria-haspopup="dialog"':'')+'><img alt="" src="'+h(img)+'"><span><small>'+label+'</small>'+(solo?'':h(story.title))+'</span></button>';
  }).join('');
- return '<div class="split-menu"><div class="split-list bulletin">'+rows+'</div></div>'+
+ return '<div class="split-menu'+(solo?' single-post':'')+'"><div class="split-list bulletin">'+rows+'</div></div>'+
  '<article class="split-note newsart" aria-live="polite"><div class="note-art"></div><h2></h2><p></p></article>'+
  '<button class="library-tray"><i aria-hidden="true"></i><span></span></button>';
 }
@@ -880,8 +883,22 @@ function choose(row){
    note.scrollTop=0;art.replaceChildren(row.querySelector('img').cloneNode());
    art.classList.toggle('banner',!story.project);
    note.querySelector('h2').textContent=story.title;
-   note.querySelector('p').textContent=story.description;
-   blade.querySelector('.library-tray span').textContent=story.project?'View '+story.project+' gallery':'Open project library';
+   const action=story.project?'View '+story.project+' gallery':'Open project library';
+   const video=row.hasAttribute('data-watch');
+   mediaLibrary.storyPreview(note,story,()=>row.click());
+   note.querySelector('.story-related')?.remove();
+   if(video){
+     const related=document.createElement('button');
+     related.className='story-related';
+     related.textContent=action;
+     related.onclick=()=>{
+       dashboardPrefs.mark(+row.dataset.news);
+       if(row.dataset.gallery!==undefined)showTour(+row.dataset.gallery,+row.dataset.slide);
+       else switchBlade(workIndex,true);
+     };
+     note.append(related);
+   }
+   blade.querySelector('.library-tray span').textContent=video?'Watch video':action;
    const list=row.parentElement;
    if(row.offsetTop<list.scrollTop)list.scrollTop=row.offsetTop;
    else if(row.offsetTop+row.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=row.offsetTop+row.offsetHeight-list.clientHeight;
@@ -936,7 +953,10 @@ strip.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||strip.dataset.swiped)return;
  if(b===touchStory && e.detail){touchStory=null;choose(b);return}
  if(b.matches('#leaf-news .library-tray')){b.closest('.leaf').querySelector('.chosen')?.click();return}
- if(b.hasAttribute('data-news'))dashboardPrefs.mark(+b.dataset.news);
+ if(b.hasAttribute('data-news')){
+   dashboardPrefs.mark(+b.dataset.news);
+   if(b.hasAttribute('data-watch'))return mediaLibrary.viewer(window.homeStories[b.dataset.news]);
+ }
  if(b.dataset.gallery!==undefined){showTour(+b.dataset.gallery,+b.dataset.slide);return}
  if(b.dataset.tour!==undefined){showTour(+b.dataset.tour);return}
  if(b.dataset.tab!==undefined)switchBlade(+b.dataset.tab,true);
@@ -1077,7 +1097,7 @@ function audioLabels(){
 }
 audioLabels();
 function ambience(){
- if(!wantsMusic||document.hidden){soundtrack.pause();return}
+ if(!wantsMusic||document.hidden||document.querySelector('.story-player[open]')){soundtrack.pause();return}
  musicButton.textContent='Music on';
  if(soundtrack.paused)soundtrack.play().catch(error=>{
    if(error.name==='AbortError'||!wantsMusic)return;
@@ -1163,7 +1183,9 @@ function runPad(key){
   if(key==='b'||key==='start')player.close();
   if(key==='a'){
    const v=player.querySelector('video');
-   if(!v)player.close();else if(v.paused)v.play().catch(()=>{});else v.pause();
+   if(v){if(v.paused)v.play().catch(()=>{});else v.pause()}
+   else if(player.querySelector('iframe'))player.querySelector('iframe').focus();
+   else player.close();
   }
   return;
  }
