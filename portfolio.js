@@ -60,6 +60,7 @@
    if(!reduced.matches)writing=setInterval(write,22);
  }
  display(screens[0]);
+ tapes.find(t=>t.dataset.cart==='0').dataset.on='';
 
  // Carry a mini cartridge between its spot on the mat and the board.
  let flights=[],timers=[];
@@ -123,10 +124,8 @@
    byId('cart-status').textContent='Cartridge ejected';display(EMPTY);
    if(reduced.matches)return out();
    const pop=[{translate:'0 0',easing:'cubic-bezier(.2,.8,.3,1)'},{translate:'0 -9%',offset:.35}];
-   if(home){
-     model.animate([...pop,{translate:'0 -9%'}],{duration:190});
-     timers.push(setTimeout(()=>{out();home.dataset.lifted='';fly(home,false);setTimeout(()=>delete home.dataset.lifted,380)},180));
-   }else{model.animate([...pop,{translate:'14% -46%',rotate:'9deg',opacity:0,easing:'ease-in'}],{duration:420});timers.push(setTimeout(out,400))}
+   model.animate([...pop,{translate:'0 -9%'}],{duration:190});
+   timers.push(setTimeout(()=>{out();home.dataset.lifted='';fly(home,false);setTimeout(()=>delete home.dataset.lifted,380)},180));
  }
  cart.disabled=false;
  byId('hint').hidden=false;byId('how').hidden=false;
@@ -279,7 +278,7 @@
    const tint=getComputedStyle(card).getPropertyValue('--c').trim();
    const paint=()=>{
      const at=Number(card.dataset.feature);
-     dots(count,['0'+(at+1)+'/0'+project.gallery.length],6,tint,tint+'14');
+     dots(count,[String(at+1).padStart(2,'0')+'/'+String(project.gallery.length).padStart(2,'0')],6,tint,tint+'14');
    };
    const glass=card.querySelector('.glass'),faders=[...card.querySelectorAll('.faders i')];
    // Every machine changes picture its own way: blinds, a torn signal, equalizer bars.

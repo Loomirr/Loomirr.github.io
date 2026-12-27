@@ -1,0 +1,55 @@
+/* Type: Windows has Bahnschrift. Everyone else gets the closest face already on the site. */
+@font-face{font-family:"Dash";src:url("assets/portfolio-archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;size-adjust:97%;font-display:swap}
+body,.rail span{font-family:Bahnschrift,"Dash","Trebuchet MS",sans-serif;font-stretch:88%}
+
+/* Each page tints the light on the silver blades instead of one fixed green. */
+.strip{--cast:#be591c}.strip[data-active=profile]{--cast:#8a35bf}.strip[data-active=work]{--cast:#43b52c}.strip[data-active=links]{--cast:#9271c1}.strip[data-active=lab]{--cast:#2f86d6}
+.strip{background:linear-gradient(0deg,color-mix(in srgb,var(--cast) 34%,transparent),transparent 38%),linear-gradient(90deg,#6f716f,#a9aaa8 7%,#bcbdbb 92%,#929391)}
+.strip:after{background:linear-gradient(0deg,color-mix(in srgb,var(--cast) 30%,transparent),transparent 38%),linear-gradient(90deg,#acafab,#939492)}
+.rail-metal linearGradient[id^=silver] stop:nth-child(5){stop-color:color-mix(in srgb,var(--cast) 20%,#dcdedc)}.rail-metal linearGradient[id^=silver] stop:nth-child(6){stop-color:color-mix(in srgb,var(--cast) 38%,#c4c7c4)}
+.rail-metal stop{transition:stop-color .4s}
+
+/* Light drifting inside the page. Only transforms move, so it stays cheap. */
+.aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;will-change:transform}
+.aurora i:nth-child(1){width:70%;height:95%;left:-12%;top:6%;background:radial-gradient(closest-side,color-mix(in srgb,var(--light) 62%,transparent),transparent);animation:drift-a 19s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:58%;height:80%;right:-8%;top:24%;background:radial-gradient(closest-side,color-mix(in srgb,var(--light),white 30%),transparent);opacity:.34;animation:drift-b 23s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:150%;height:26%;left:-25%;top:34%;border-radius:0;background:linear-gradient(transparent,#ffffff1f 46%,#ffffff2b 50%,#ffffff14 56%,transparent);animation:drift-c 27s ease-in-out infinite alternate}
+@keyframes drift-a{from{transform:translate(-4%,-6%) scale(1)}to{transform:translate(38%,14%) scale(1.18)}}
+@keyframes drift-b{from{transform:translate(6%,-14%) scale(1.1)}to{transform:translate(-46%,16%) scale(.92)}}
+@keyframes drift-c{from{transform:translateY(-80%) rotate(-13deg)}to{transform:translateY(120%) rotate(-7deg)}}
+.leaf-inner{z-index:1}
+@media(hover:hover){.leaf:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 24cqw at var(--px,50%) var(--py,-60%),#ffffff24,transparent 70%)}}
+
+/* The page being covered: its paint and its contents move against the frame */
+.leaf.outgoing{background:none;overflow:visible;contain:layout}.bed-paint{position:absolute;inset:0;margin:0!important}
+.leaf.outgoing:before{display:none}
+/* The travelling blade carries a hard line of light. */
+.runner{display:none}
+.travel-light{z-index:3;background:linear-gradient(90deg,#fff8,#fff0 30%)!important}
+
+/* Choices */
+.split-row,.menu .row{position:relative;overflow:hidden}
+.glint:after{content:"";position:absolute;inset:-20% auto -20% 0;width:34%;pointer-events:none;background:linear-gradient(100deg,transparent,#ffffff70 48%,transparent);transform:translateX(-120%) skewX(-16deg);animation:glint .52s cubic-bezier(.3,.1,.2,1)}
+@keyframes glint{to{transform:translateX(420%) skewX(-16deg)}}
+.split-row .split-icon,.menu .row-icon{transition:transform .22s cubic-bezier(.2,1.5,.4,1)}.split-row.chosen .split-icon,.menu .row.chosen .row-icon{transform:scale(1.1)}
+.library-tray,.promo,.go{transition:filter .15s,transform .1s}.library-tray:active,.promo:active,.go:active,.split-row:active,.row:active{transform:scale(.985)}
+
+/* The new wordmark is wide and low */
+.custom-logo.brand-inline{width:25cqw;max-width:25cqw;height:4.4cqw;filter:drop-shadow(0 .12cqw .14cqw #0a240aa6)}
+[data-view=profile] .note-art .feature-art{width:108%;max-width:none;margin-inline:-4%;max-height:none;object-fit:contain}
+[data-view=profile] .note-art:not(:empty){height:9.4cqw;overflow:visible}
+.brand-promo{transform:none;width:82%;max-width:none;height:72%}
+.promo{background:radial-gradient(ellipse at 50% 120%,#3f8f10,transparent 70%),linear-gradient(#0c1408,#16270c)!important;box-shadow:inset 0 .12cqw .3cqw #000c,0 .1cqw #fff3}
+.guide-link .custom-logo{object-fit:contain;width:88%;max-width:none}
+
+/* Whole picture, no side bars */
+:is(#leaf-news,#leaf-lab) .note-art{isolation:isolate}
+:is(#leaf-news,#leaf-lab) .note-art:before{content:"";position:absolute;inset:-12%;z-index:-1;background:var(--art) center/cover;filter:blur(1.6cqw) brightness(.62) saturate(1.25)}
+#leaf-news .note-art img,#leaf-lab .library-cover{background:none!important;object-fit:contain!important}
+.library-note .library-cover[src*="loomirr-card"]{height:100%}
+
+@media(max-width:820px) and (orientation:portrait){.custom-logo.brand-inline{width:38cqw;max-width:38cqw;height:8cqw}[data-view=profile] .note-art:not(:empty){height:auto;min-height:0;padding:14px 0}[data-view=profile] .note-art .feature-art{width:100%;margin:0}}
+@media(prefers-reduced-motion:reduce){.aurora i,.glint:after{animation:none!important}}
+body.calm :is(.aurora i,.glint:after){animation:none!important}
+@media(min-width:821px){#guide .guide-tools,#guide .music-level,#guide .guide-extras{margin-block:.32em}#guide .guide-link{min-height:0;height:2.5em}}

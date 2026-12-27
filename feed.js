@@ -3,7 +3,7 @@ window.mediaFeed = {
     {
       "title": "Loomirr.dev is live",
       "source": "Site news",
-      "image": "assets/LoomSiteHeader.png",
+      "image": "assets/loomirr-card-dashboard.jpg",
       "description": "Explore the project library, browse screenshots and watch community videos. Plug in a controller and press any button to get started."
     }
   ],
@@ -79,7 +79,7 @@ window.homeStories = [
     "id": "launch",
     "title": "Loomirr.dev is live",
     "source": "Site news",
-    "image": "assets/LoomSiteHeader.png",
+    "image": "assets/loomirr-card-dashboard.jpg",
     "description": "Explore the project library, browse screenshots and watch community videos. Plug in a controller and press any button to get started."
   }
 ];

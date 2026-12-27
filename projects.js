@@ -64,49 +64,69 @@ window.LOOMIRR_PORTFOLIO.projects = [
     "linkLabel": "Source",
     "gallery": [
       {
-        "src": "assets/1253c3820d399b71.webp",
+        "src": "assets/1253c3820d399b71.webp?v=17",
         "title": "Weaponsmith",
-        "caption": "Choose a weapon from Lucia's loadout and compare grip materials against the Duke 1922 reference photo."
+        "caption": "Pick a weapon from Lucia's loadout and browse metal finishes for the Kozlov KZ-59."
       },
       {
-        "src": "assets/87885306e580c755.webp",
+        "src": "assets/87885306e580c755.webp?v=17",
         "title": "Appearance",
-        "caption": "Browse hairstyles and colors for Lucia. Braided Cornrows and Ash Blonde are selected here."
+        "caption": "Search hairstyles and colors for Lucia. The Platinum-Pink Ombré Straight Lob is selected here."
       },
       {
-        "src": "assets/vice-studio-garage-itali-rsx.webp",
+        "src": "assets/vice-studio-garage-itali-rsx.webp?v=17",
         "title": "Garage respray",
-        "caption": "Compare paint colors, finishes and window tints on the Itali RSX while keeping the rest of the vehicle inventory in view."
+        "caption": "Preview paint colors and finishes on a parked car. Aristocrat in Chrome is selected here."
       },
       {
-        "src": "assets/d5527cc67caf9581.webp",
+        "src": "assets/d5527cc67caf9581.webp?v=17",
         "title": "Vehicle performance",
         "caption": "Check the Chavos XS handling ratings, engine torque and gearing before choosing upgrades."
       },
       {
-        "src": "assets/b68e1ddf2615ab99.webp",
+        "src": "assets/b68e1ddf2615ab99.webp?v=17",
         "title": "VIce Studio home",
-        "caption": "Open a save, scan a folder or try a practice save from the Cortez home screen."
+        "caption": "Open a save, scan a folder, get saves from a PS5 or try a practice save from the Cortez home screen."
       },
       {
-        "src": "assets/vice-studio-save-overview.webp",
+        "src": "assets/vice-studio-save-overview.webp?v=17",
         "title": "Save overview",
         "caption": "Review Lucia and Jason side by side, check story progress and see which slot is open before making changes."
       },
       {
-        "src": "assets/vice-studio-npc-looks.webp",
+        "src": "assets/vice-studio-npc-looks.webp?v=17",
         "title": "NPC looks",
         "caption": "Browse character presets and compare an NPC look in the context of the current save."
       },
       {
-        "src": "assets/vice-studio-clothing-catalogue.webp",
+        "src": "assets/vice-studio-clothing-catalogue.webp?v=17",
         "title": "Clothing catalogue",
         "caption": "Filter the item catalogue by category and inspect the clothing and accessory thumbnails."
       },
       {
-        "src": "assets/vice-studio-saved-outfits.webp",
-        "title": "Saved outfits",
-        "caption": "Review a saved outfit and its individual pieces before applying it to a character."
+        "src": "assets/vice-studio-saved-outfits.webp?v=17",
+        "title": "Outfit builder",
+        "caption": "Build an outfit piece by piece from the clothing catalogue and review every change before applying it."
+      },
+      {
+        "src": "assets/vice-studio-character.webp?v=17",
+        "title": "Character",
+        "caption": "Adjust body shape, cardio and focus, and set the maximum bars for Lucia or Jason."
+      },
+      {
+        "src": "assets/vice-studio-world-clock.webp?v=17",
+        "title": "World clock",
+        "caption": "Turn the dial to change the in-game time of day, then set health and saved armour."
+      },
+      {
+        "src": "assets/vice-studio-change-list.webp?v=17",
+        "title": "Change list",
+        "caption": "Every edit goes into a draft. Step back to an earlier change or return to the original before exporting a copy."
+      },
+      {
+        "src": "assets/vice-studio-side-menu.webp?v=17",
+        "title": "Side menu",
+        "caption": "Move between the overview, appearance, wardrobe, character and pockets pages."
       }
     ]
   },

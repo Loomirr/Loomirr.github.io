@@ -5,10 +5,11 @@ window.LOOMIRR_PORTFOLIO = {
   },
   "theme": {
     "startBlade": "news",
-    "sweepMs": 167,
-    "settleMs": 33,
-    "revealMs": 134,
+    "sweepMs": 340,
+    "settleMs": 0,
+    "revealMs": 300,
     "motion": true,
+    "avatar": "assets/loomirr-icon.svg",
     "homeURL": "https://github.com/Loomirr",
     "aspectWidth": 16,
     "aspectHeight": 9,
@@ -41,7 +42,7 @@ window.LOOMIRR_PORTFOLIO = {
     },
     "commands": {},
     "keyColors": {},
-    "logo": "assets/3da1fd7bd33c45de.webp"
+    "logo": "assets/bench-wordmark-chrome.webp"
   },
   "blades": [
     {
@@ -95,7 +96,7 @@ window.LOOMIRR_PORTFOLIO = {
       "customPalette": true,
       "ink": "#fff7ff",
       "textColor": "#fffaff",
-      "image": "assets/3da1fd7bd33c45de.webp"
+      "image": "assets/bench-wordmark.webp"
     },
     {
       "id": "work",
@@ -120,7 +121,7 @@ window.LOOMIRR_PORTFOLIO = {
       "actions": []
     },
     {
-      "id": "news", "type": "news", "title": "Announcements", "label": "Announcements",
+      "id": "news", "type": "news", "title": "Announcements", "label": "News",
       "tone": 28, "color": "#be591c", "icon": "M3 8h4l13-5v18L7 16H3z"
     },
     {
@@ -138,7 +139,7 @@ window.LOOMIRR_PORTFOLIO = {
         "headerLight": "#b295da",
         "headerDark": "#75569d",
         "footerLight": "#785d9c",
-        "footerDark": "#676470"
+        "footerDark": "#46315f"
       },
       "icon": "M9 15l6-6m-8 8-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m6-2 2-2a3 3 0 0 1 4 4l-4 4a3 3 0 0 1-4 0",
       "eyebrow": "Public code",
