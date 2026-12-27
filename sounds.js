@@ -51,10 +51,21 @@ window.LoomirrSound=(()=>{
      CHORD.forEach((f,i)=>{voice(c,h,hit+.03+i*.03,{type:'triangle',from:f,peak:.05,attack:.02,length:2.2-i*.1});voice(c,h,hit+.03+i*.03,{from:f*2.003,peak:.017,attack:.01,length:1.5})});
      voice(c,h,hit+.06,{from:1975.5,peak:.011,attack:.01,length:1.1});
    },
+   // Loading a cartridge: a stream of data, a rush through it, then the scene snapping together.
+   load:(c,o,t,i=0)=>{
+     const h=hall(c,o),root=[220,196,233.08,261.63][i];
+     voice(c,o,t,{from:170,to:58,glide:.09,peak:.16,length:.16});
+     for(let n=0,at=.1;at<1.9;n++,at+=.034+.03*Math.abs(Math.sin(n*1.7)))voice(c,h,t+at,{type:'square',from:[1318.5,1760,2093,2637][Math.floor(Math.abs(Math.sin(n*5.3))*3.99)],peak:.006+.005*Math.sin(at/1.9*Math.PI),length:.03,cut:[4200,2600,.03]});
+     air(c,o,t+.25,{from:180,to:3600,glide:1.1,peak:.075,attack:.95,length:1.35,q:1.1});
+     voice(c,o,t+.2,{from:44,to:88,glide:1.2,peak:.11,attack:1,length:1.4});
+     [0,.18,.36,.52,.7].forEach((d,n)=>{voice(c,h,t+1.95+d,{from:root*[1,1.25,1.5,2,2.5][n],peak:.05,length:.16});air(c,o,t+1.95+d,{from:2600,to:1100,glide:.03,peak:.05,length:.03})});
+     const hit=t+2.85;voice(c,o,hit,{from:140,to:44,glide:.2,peak:.17,length:.5});[1,1.5,2,2.5,3].forEach((m,n)=>voice(c,h,hit+n*.02,{type:'triangle',from:root*m,peak:.032,attack:.015,length:1.7}));
+     air(c,o,t+4.45,{from:300,to:3800,glide:.5,peak:.055,attack:.32,length:.65,q:.9});
+   },
    reveal:(c,o,t)=>{const h=hall(c,o);CHORD.forEach(f=>voice(c,h,t,{type:'triangle',from:f,peak:.022,attack:.04,length:1}));air(c,o,t+.15,{from:300,to:3800,glide:.6,peak:.07,attack:.4,length:.8,q:.9})}
  };
  // Balance between sounds, so nothing jumps out.
- const LEVEL={boot:.72,reveal:1,seat:1.1,open:1.2,pull:3,toggle:4,detent:2.6,batcomputer:2.4,'vice-studio':2,lumiere:1.3,press:1.8,back:1.8,move:2.4};
+ const LEVEL={boot:.72,load:.95,reveal:1,seat:1.1,open:1.2,pull:3,toggle:4,detent:2.6,batcomputer:2.4,'vice-studio':2,lumiere:1.3,press:1.8,back:1.8,move:2.4};
  function render(name,c,o,t,...rest){const level=c.createGain();level.gain.value=LEVEL[name];level.connect(o);kit[name](c,level,t,...rest)}
  let ctx,out;
  function ready(){
@@ -68,7 +79,7 @@ window.LoomirrSound=(()=>{
  function play(name,...rest){
    if(!on()||document.hidden||!window.AudioContext)return;
    if(!ctx&&name!=='reveal'&&navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;
-   const asked=performance.now(),start=()=>{if(performance.now()-asked<(name==='boot'||name==='reveal'?400:120))render(name,ctx,out,ctx.currentTime+.005,...rest)};
+   const asked=performance.now(),start=()=>{if(performance.now()-asked<(['boot','reveal','load'].includes(name)?400:120))render(name,ctx,out,ctx.currentTime+.005,...rest)};
    if(ctx?.state==='running')start();else ready()?.then(start,()=>{});
  }
  for(const type of ['pointerdown','keydown'])window.addEventListener(type,()=>{if(on())ready()?.catch(()=>{})},{capture:true,passive:true});

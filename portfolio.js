@@ -86,7 +86,9 @@
    hero.style.setProperty('--hot',inks[art]);
    cart.style.setProperty('--tape',inks[art]);
    for(const t of tapes)t.toggleAttribute('data-on',Number(t.dataset.cart)===art);
-   byId('cart-status').textContent=(art?data[art-1].name:'Loomirr')+' cartridge';
+   const name=art?data[art-1].name:'Loomirr';
+   byId('cart-status').textContent=name+' cartridge';
+   cart.setAttribute('aria-label','Load the '+name+' cartridge');
    if(reduced.matches)return display(screens[art]);
    const wait=flights.length&&homes(i)?370:120;
    display(['','']);
@@ -96,21 +98,27 @@
      model.animate([{translate:'0 -10%',opacity:homes(i)?1:0,easing:'cubic-bezier(.6,0,.9,.5)'},{translate:'0 5.5%',opacity:1,offset:.42},{translate:'0 5.5%',offset:.72},{translate:'0 0'}],{duration:460});
      rig.dataset.seat='';
      motion(rig,[{translate:'0 0',offset:.38},{translate:'0 5px',offset:.46},{translate:'0 0',offset:.62},{translate:'0 0'}],460);
-     timers.push(setTimeout(()=>sfx('seat'),185),setTimeout(()=>display(screens[art]),200),setTimeout(()=>delete rig.dataset.seat,400));
+     timers.push(setTimeout(()=>{sfx('seat');rumble(.7,70)},185),setTimeout(()=>display(screens[art]),200),setTimeout(()=>delete rig.dataset.seat,400));
    },wait));
  }
  const cycle=()=>load((art+1)%artworks.length);
  cart.disabled=false;
  byId('hint').hidden=false;byId('how').hidden=false;
  byId('hint').onclick=cycle;
- if(reduced.matches)byId('how').textContent='Click the cartridge, or press the orange button, to swap it.';
- else if(matchMedia('(pointer:coarse)').matches)byId('how').textContent='Drag the cartridge to tilt it. Tap it, or the orange button, to swap.';
+ if(reduced.matches)byId('how').textContent='Click the cartridge to go to its project, or press the orange button to swap.';
+ else if(matchMedia('(pointer:coarse)').matches)byId('how').textContent='Tap the cartridge to load it. Drag to tilt, or tap the orange button to swap.';
  // Pointing at a label plugs in that project's cartridge.
  for(const t of tapes){
    t.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')load(Number(t.dataset.cart))});
    t.addEventListener('focus',()=>load(Number(t.dataset.cart)));
  }
- cart.addEventListener('click',e=>{if(!moved||!e.detail)cycle();moved=false});
+ // Clicking the loaded cartridge runs it: the label turns to binary and becomes the project.
+ function start(){
+   window.LoomirrLoad.play(art,cart.querySelector('.label-art'),byId('cart-logo'),place=>{
+     (place.querySelector('.open-work')||place.querySelector('a,button'))?.focus({preventScroll:true});
+   });
+ }
+ cart.addEventListener('click',e=>{if(!moved||!e.detail){rumble(.5,130);start()}moved=false});
  cart.onpointerdown=e=>{
    if(!e.isPrimary||e.button!==0)return;
    down={x:e.clientX,y:e.clientY};moved=false;
@@ -295,52 +303,112 @@
    }else if(e.key==='Escape'&&!e.repeat)backToDashboard();
  });
 
- // Follow the focused controls in the page or the currently open viewer.
- const lit=name=>{for(const el of document.querySelectorAll('.pad [data-pad]'))el.toggleAttribute('data-lit',el.dataset.pad===name)};
- const clearPad=()=>delete document.body.dataset.gamepad;
- document.addEventListener('pointerdown',clearPad);
- document.addEventListener('keydown',clearPad);
- let frame=0,last=null;
- function stop(){cancelAnimationFrame(frame);frame=0;last=null}
- function poll(){
-   if(document.hidden||!document.hasFocus())return stop();
-   let pad;
-   try{pad=Array.from(navigator.getGamepads()).find(p=>p?.connected&&p.mapping==='standard')}catch{return stop()}
-   if(!pad)return stop();
-   const now=[0,1,12,13,14,15].map(i=>Boolean(pad.buttons[i]?.pressed));
-   const stick=Math.abs(pad.axes[3])>.3||Math.abs(pad.axes[1])>.3;
-   lit(now[0]?'select':now[1]?'back':now.slice(2,6).some(Boolean)?'move':stick?'scroll':'');
-   if(last){
-     const pressed=now.findIndex((held,i)=>held&&!last[i]);
-     if(pressed>=0){
-       document.body.dataset.gamepad='';
-       const root=viewer.open?viewer:document;
-       const controls=[...root.querySelectorAll('a[href],button:enabled')].filter(el=>el.getClientRects().length&&el.tabIndex>=0&&!el.classList.contains('skip'));
-       const active=controls.indexOf(document.activeElement);
-       if(pressed===1){if(viewer.open)viewer.close();else return backToDashboard()}
-       else if(pressed===0&&active!==-1){
-         const el=controls[active];
-         if(el.target==='_blank')location.assign(el.href);
-         else el.click();
-       }else if(pressed>=2&&controls.length){
-         const delta=pressed%2?1:-1;
-         if(viewer.open&&pressed>=4){
-           show(index+delta,delta);
-           if(rail.contains(document.activeElement))rail.children[index].focus({preventScroll:true});
-         }
-         else{
-           const i=active===-1?(delta===1?0:controls.length-1):(active+delta+controls.length)%controls.length;
-           controls[i].focus({preventScroll:true});sfx('move');
-           controls[i].scrollIntoView({block:'nearest',inline:'nearest'});
-         }
-       }
-     }
-     const axis=Math.abs(pad.axes[3])>.3?pad.axes[3]:pad.axes[1]||0;
-     if(Math.abs(axis)>.3)(viewer.open?viewer:window).scrollBy({top:axis*11,behavior:'instant'});
-   }
-   last=now;frame=requestAnimationFrame(poll);
+ // ---- Controller. D-pad and left stick move focus by direction, the right stick scrolls or tilts the cartridge.
+ const hints=byId('pad-hints'),lit=name=>{for(const el of document.querySelectorAll('.pad [data-pad]'))el.toggleAttribute('data-lit',el.dataset.pad===name)};
+ const clearPad=()=>{delete document.body.dataset.gamepad;hints.hidden=true};
+ for(const type of ['pointerdown','keydown'])document.addEventListener(type,clearPad);
+ let frame=0,last=null,then=0,held=null,repeat=0,active;
+ function rumble(strength,duration){
+   if('gamepad' in document.body.dataset&&!reduced.matches)active?.vibrationActuator?.playEffect?.('dual-rumble',{duration,strongMagnitude:strength,weakMagnitude:strength*.6}).catch?.(()=>{});
  }
- function begin(){if(!frame&&navigator.getGamepads)frame=requestAnimationFrame(poll)}
+ const reach=()=>[...(viewer.open?viewer:document).querySelectorAll('a[href],button:enabled')].filter(el=>el.getClientRects().length&&el.tabIndex>=0&&!el.classList.contains('skip'));
+ const inView=el=>{const b=el.getBoundingClientRect();return b.bottom>8&&b.top<innerHeight-8};
+ function focus(el){
+   el.focus({preventScroll:true});sfx('move');
+   const b=el.getBoundingClientRect(),room=Math.min(110,innerHeight*.15);
+   if(b.top<room||b.bottom>innerHeight-room)el.scrollIntoView({block:b.height>innerHeight*.6?'nearest':'center',behavior:reduced.matches?'instant':'smooth'});
+ }
+ function move(dx,dy){
+   const all=reach(),from=document.activeElement;
+   // After scrolling away with the stick, start again from what is on screen.
+   if(!all.includes(from)||!inView(from)){const near=all.find(inView);if(near)focus(near);return}
+   const a=from.getBoundingClientRect();let best,score=1/0;
+   for(const el of all){
+     if(el===from)continue;
+     const b=el.getBoundingClientRect(),cx=b.left+b.width/2-a.left-a.width/2,cy=b.top+b.height/2-a.top-a.height/2,ahead=cx*dx+cy*dy;
+     if(ahead<4)continue;
+     const gap=dx?Math.max(0,dx>0?b.left-a.right:a.left-b.right):Math.max(0,dy>0?b.top-a.bottom:a.top-b.bottom);
+     const aside=dx?Math.max(0,Math.max(a.top,b.top)-Math.min(a.bottom,b.bottom)):Math.max(0,Math.max(a.left,b.left)-Math.min(a.right,b.right));
+     // Left and right stay on their own row.
+     if(dx&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)<Math.min(a.height,b.height)*.35)continue;
+     const value=gap+ahead*.35+aside*2.2+Math.abs(dx?cy:cx)*.3;
+     if(value<score){score=value;best=el}
+   }
+   if(best)focus(best);
+ }
+ const stops=()=>[document.body,...articles,byId('about'),byId('connect')];
+ function section(by){
+   const list=stops(),here=list.filter(s=>s.getBoundingClientRect().top<innerHeight*.4).length-1,to=list[Math.max(0,Math.min(list.length-1,here+by))];
+   if(to===list[here]&&by>0)return;
+   if(to===document.body)window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});
+   else to.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+   (to===document.body?cart:to.querySelector('.open-work')?.getClientRects().length?to.querySelector('.open-work'):to.querySelector('a,button:enabled')).focus({preventScroll:true});sfx('press');
+ }
+ // The project taking up most of the screen, for Y and the triggers.
+ function current(){
+   const seen=el=>{const b=el.getBoundingClientRect();return Math.min(b.bottom,innerHeight)-Math.max(b.top,0)};
+   return articles.filter(a=>seen(a)>innerHeight*.3).sort((a,b)=>seen(b)-seen(a))[0];
+ }
+ const DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+ function press(name){
+   if(viewer.open){
+     if(name==='b')return viewer.close();
+     const by={left:-1,right:1,lb:-1,rb:1,lt:-1,rt:1}[name];
+     if(by){show(index+by,by);if(rail.contains(document.activeElement))rail.children[index].focus({preventScroll:true});return}
+   }else{
+     if(name==='b')return backToDashboard();
+     if(name==='x')return cycle();
+     if(name==='y')return current()?.querySelector('.open-work:not([hidden])')?.click();
+     if(name==='lb'||name==='rb')return section(name==='lb'?-1:1);
+     if(name==='lt'||name==='rt')return current()?.querySelector(name==='lt'?'.back-step':'.next-step')?.click();
+   }
+   if(DIRS[name])return move(...DIRS[name]);
+   if(name==='a'){
+     const el=document.activeElement;
+     if(!reach().includes(el))return move(0,1);
+     if(el.target==='_blank')location.assign(el.href);else el.click();
+   }
+ }
+ const LAMP={a:'select',b:'back',x:'swap',y:'gallery',lb:'section',rb:'section',lt:'gallery',rt:'gallery',up:'move',down:'move',left:'move',right:'move'};
+ const curve=v=>Math.abs(v)<.18?0:Math.sign(v)*((Math.abs(v)-.18)/.82)**1.7;
+ function stop(){cancelAnimationFrame(frame);frame=0;last=null;held=null}
+ function poll(now){
+   if(document.hidden||!document.hasFocus())return stop();
+   let pads;
+   try{pads=Array.from(navigator.getGamepads()).filter(p=>p?.connected&&p.mapping==='standard')}catch{return stop()}
+   if(!pads.length){clearPad();return stop()}
+   const dt=Math.min(50,now-(then||now));then=now;
+   // With several controllers connected, follow whichever is being used.
+   const busy=p=>p.buttons.some(b=>b?.pressed)||p.axes.some(v=>Math.abs(v)>.5);
+   active=pads.find(busy)||pads.find(p=>p.index===active?.index)||pads[0];
+   const on=i=>Boolean(active.buttons[i]?.pressed),trigger=i=>on(i)||active.buttons[i]?.value>.5,[lx=0,ly=0,rx=0,ry=0]=active.axes;
+   const stick=Math.hypot(lx,ly)>.6?(Math.abs(lx)>Math.abs(ly)*1.2?(lx<0?'left':'right'):(ly<0?'up':'down')):'';
+   const state={a:on(0),b:on(1),x:on(2),y:on(3),lb:on(4),rb:on(5),lt:trigger(6),rt:trigger(7),up:on(12)||stick==='up',down:on(13)||stick==='down',left:on(14)||stick==='left',right:on(15)||stick==='right'};
+   const down=Object.keys(state).filter(k=>state[k]),scroll=curve(ry),tilt=curve(rx);
+   lit(down.length?LAMP[down[0]]:scroll||tilt?'scroll':'');
+   if(last){
+     const fresh=down.find(k=>!last[k]);
+     if(fresh||scroll||tilt){document.body.dataset.gamepad='';hints.hidden=false}
+     if(window.LoomirrLoad.active){if(fresh)window.LoomirrLoad.skip();held=null}
+     else if(fresh){press(fresh);held=DIRS[fresh]?fresh:null;repeat=now+380}
+     else if(held&&!state[held])held=null;
+     else if(held&&now>repeat){press(held);repeat=now+115}
+     // Tilt the cartridge while it is selected; otherwise scroll at the same speed on any display.
+     const holding=!viewer.open&&document.activeElement===cart&&!reduced.matches;
+     if(holding&&(scroll||tilt)){cart.style.setProperty('--ry',-13+tilt*48+'deg');cart.style.setProperty('--rx',7-scroll*42+'deg');cart.style.setProperty('--shine',30+tilt*60+'%');cart.dataset.stick=''}
+     else{
+       if('stick' in cart.dataset){delete cart.dataset.stick;reset()}
+       if(scroll&&!window.LoomirrLoad.active)(viewer.open?viewer:window).scrollBy({top:scroll*dt*1.9,behavior:'instant'});
+     }
+     const el=document.activeElement;
+     hints.toggleAttribute('data-view',viewer.open);
+     hints.toggleAttribute('data-end',!viewer.open&&byId('connect').getBoundingClientRect().top<innerHeight-70);
+     if(hints.parentElement!==(viewer.open?viewer:document.body))(viewer.open?viewer:document.body).append(hints);
+     byId('hint-a').textContent=el===cart?'Load':'Select';byId('hint-b').textContent=viewer.open?'Close':'Dashboard';
+   }
+   last=state;frame=requestAnimationFrame(poll);
+ }
+ function begin(){if(!frame&&navigator.getGamepads){then=0;frame=requestAnimationFrame(poll)}}
  window.addEventListener('gamepadconnected',begin);
  window.addEventListener('focus',begin);
  window.addEventListener('blur',stop);

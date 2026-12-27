@@ -17,8 +17,8 @@
 <meta name="theme-color" content="#45145e">
 <link rel="canonical" href="https://loomirr.dev/portfolio.html">
 <link rel="icon" href="assets/loomirr-icon.svg">
-<script src="sounds.js?v=bench1"></script><script src="boot.js?v=bench2"></script>
-<link rel="stylesheet" href="portfolio.css?v=bench1">
+<script src="sounds.js?v=bench2"></script><script src="boot.js?v=bench2"></script>
+<link rel="stylesheet" href="portfolio.css?v=bench2">
 <link rel="alternate" type="application/rss+xml" href="https://loomirr.dev/updates.xml" title="Loomirr announcements">
 </head>
 <body id="top">
@@ -49,7 +49,7 @@
     <img class="pcb" src="assets/bench-board.webp" width="1180" height="1270" alt="" draggable="false">
     <canvas id="lcd" width="504" height="108" aria-hidden="true"></canvas>
     <div class="model">
-     <button id="cartridge" type="button" aria-label="Switch cartridge artwork" aria-describedby="how" disabled>
+     <button id="cartridge" type="button" aria-label="Load the Loomirr cartridge" aria-describedby="how" disabled>
       <span class="hardware" aria-hidden="true">
        <span class="backplate"></span>
        <span class="contacts"></span>
@@ -69,7 +69,7 @@
     </div>
     <div class="socket" aria-hidden="true"></div>
     <button type="button" id="hint" aria-label="Swap cartridge" hidden></button>
-    <p class="how" id="how" hidden>Drag the cartridge to tilt it. Click it, or press the orange button, to swap.</p>
+    <p class="how" id="how" hidden>Click the cartridge to load it. Drag to tilt, or press the orange button to swap.</p>
     <span class="sr" id="cart-status" role="status"></span>
    </div>
    <img class="prop driver" src="assets/bench-driver.webp" width="1100" height="330" alt="">
@@ -153,13 +153,13 @@
  <section class="wrap about" id="about" aria-labelledby="about-title">
   <div class="pad">
    <img src="assets/bench-pad.webp" width="1280" height="960" alt="A wired game controller" loading="lazy">
-   <svg viewBox="0 0 1280 960" aria-hidden="true"><path data-pad="move" d="M494 579V790"/><path data-pad="select" d="M932 470H1010V700H1140"/><path data-pad="back" d="M993 409H1140V300"/><path data-pad="scroll" d="M786 579V790"/></svg>
-   <ul aria-label="Controller buttons on this page"><li data-pad="move">Move</li><li data-pad="select">A Select</li><li data-pad="back">B Back</li><li data-pad="scroll">Scroll</li></ul>
+   <svg viewBox="0 0 1280 960" aria-hidden="true"><path data-pad="move" d="M494 579V790"/><path data-pad="select" d="M932 470H1010V700H1140"/><path data-pad="back" d="M993 409H1140V300"/><path data-pad="scroll" d="M786 579V790"/><path data-pad="swap" d="M868 392V62H850"/><path data-pad="gallery" d="M930 345V120H1010"/><path data-pad="section" d="M340 220V120H270"/></svg>
+   <ul aria-label="Controller buttons on this page"><li data-pad="move">Move</li><li data-pad="select">A Select</li><li data-pad="back">B Back</li><li data-pad="scroll">Scroll</li><li data-pad="swap">X Swap</li><li data-pad="gallery">Y Gallery</li><li data-pad="section">LB RB Sections</li></ul>
   </div>
   <div class="note">
    <h2 id="about-title">Behind the tools</h2>
-   <p>I’m Loomirr. My favorite part of building a tool is getting to use it on my own mods.</p>
-   <p>Take a cape swap. I want to see how it sits on the suit without launching the game after every adjustment. That’s why I built the 3D workshop in Batcomputer.</p>
+   <p>Waddup all, I’m Loomirr. I started out modding Blade and Sorcery, got addicted, and I’ve been an independent developer ever since.</p>
+   <p>I wanted new suits in LEGO Batman: Legacy of the Dark Knight without replacing the old ones, so I built Batcomputer. I was tired of running 5+ apps for lighting and audio, so I wrote Lumiere in Rust. It uses little to no RAM.</p>
    <p>This page works with a controller. Plug one in and press a button. The <a href="/">dashboard</a> does too.</p>
    <button id="print" type="button" hidden>Print or save as PDF</button>
   </div>
@@ -170,6 +170,7 @@
  <nav aria-label="Community"><a href="https://github.com/Loomirr"><img src="assets/bench-jack-a.webp" width="180" height="180" alt="">GitHub</a><a href="https://discord.gg/63v2KeR2b4"><img src="assets/bench-jack-b.webp" width="180" height="180" alt="">Discord</a><a href="https://www.nexusmods.com/profile/Loomir"><img src="assets/bench-jack-c.webp" width="180" height="180" alt="">Nexus Mods</a></nav></div>
  <div class="end"><a href="/">Back to dashboard</a><a href="https://loomirr.dev/updates.xml">RSS</a><a href="https://loomirr.dev/privacy.html">Privacy</a><a href="#top">Back to top</a></div>
 </div></footer>
+<div id="pad-hints" aria-hidden="true" hidden><span><i class="a">A</i><b id="hint-a">Select</b></span><span><i class="b">B</i><b id="hint-b">Dashboard</b></span><span class="page-only"><i class="x">X</i><b>Swap</b></span><span class="page-only"><i class="y">Y</i><b>Gallery</b></span><span class="page-only"><i class="k">LB</i><i class="k">RB</i><b>Sections</b></span><span><i class="k">LT</i><i class="k">RT</i><b>Screens</b></span></div>
 <dialog id="viewer" aria-labelledby="project-title">
  <header><span id="viewer-label">Project</span><button type="button" id="close" aria-label="Close project"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></header>
  <div class="case">
@@ -181,5 +182,5 @@
   <div class="reading"><h2 id="project-title"></h2><div id="summary"></div><div id="scene"><h3></h3><p></p></div><div class="actions" id="destinations"></div></div>
  </div>
 </dialog>
-<script src="portfolio-data.js"></script><script src="projects.js"></script><script src="portfolio.js?v=bench1"></script>
+<script src="portfolio-data.js"></script><script src="projects.js"></script><script src="load.js?v=bench1"></script><script src="portfolio.js?v=bench2"></script>
 </body></html>
