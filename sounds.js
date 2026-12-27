@@ -1,0 +1,97 @@
+// Small synthesised sound set shared by the portfolio and the dashboard. Uses the dashboard's Sound setting.
+window.LoomirrSound=(()=>{
+ 'use strict';
+ const KEY='loomirr:sfx';
+ const on=()=>{try{return localStorage.getItem(KEY)!=='off'}catch{return true}};
+ function voice(ctx,out,t,{type='sine',from,to=from,glide=.1,peak,attack=.004,length,cut}){
+   const osc=ctx.createOscillator(),gain=ctx.createGain();let end=gain;
+   osc.type=type;osc.frequency.setValueAtTime(from,t);osc.frequency.exponentialRampToValueAtTime(to,t+glide);
+   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(peak,t+attack);gain.gain.exponentialRampToValueAtTime(.0001,t+length);
+   if(cut){end=ctx.createBiquadFilter();end.type='lowpass';end.frequency.setValueAtTime(cut[0],t);end.frequency.exponentialRampToValueAtTime(cut[1],t+cut[2]);gain.connect(end)}
+   osc.connect(gain);end.connect(out);osc.start(t);osc.stop(t+length+.05);
+ }
+ function air(ctx,out,t,{from,to=from,glide=.1,peak,attack=.003,length,q=1,type='bandpass'}){
+   const size=Math.ceil(ctx.sampleRate*(length+.05)),buffer=ctx.createBuffer(1,size,ctx.sampleRate),data=buffer.getChannelData(0);
+   for(let i=0;i<size;i++)data[i]=Math.random()*2-1;
+   const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+   source.buffer=buffer;filter.type=type;filter.Q.value=q;filter.frequency.setValueAtTime(from,t);filter.frequency.exponentialRampToValueAtTime(to,t+glide);
+   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(peak,t+attack);gain.gain.exponentialRampToValueAtTime(.0001,t+length);
+   source.connect(filter).connect(gain).connect(out);source.start(t);
+ }
+ // A soft room, so the boot chord rings out instead of stopping.
+ function hall(ctx,out){
+   const size=Math.floor(ctx.sampleRate*1.8),buffer=ctx.createBuffer(2,size,ctx.sampleRate),room=ctx.createConvolver(),wet=ctx.createGain(),bus=ctx.createGain();
+   for(let c=0;c<2;c++){const data=buffer.getChannelData(c);let low=0;for(let i=0;i<size;i++){low+=((Math.random()*2-1)-low)*.35;data[i]=low*Math.exp(-i/ctx.sampleRate*3.4)}}
+   room.buffer=buffer;wet.gain.value=.55;bus.connect(out);bus.connect(room).connect(wet).connect(out);return bus;
+ }
+ const CHORD=[110,164.81,246.94,329.63,493.88];
+ const kit={
+   move:(c,o,t)=>voice(c,o,t,{from:560,to:500,glide:.04,peak:.045,length:.055}),
+   press:(c,o,t)=>{voice(c,o,t,{from:780,to:560,glide:.05,peak:.09,length:.085});air(c,o,t,{from:3200,peak:.03,length:.018})},
+   back:(c,o,t)=>voice(c,o,t,{from:520,to:290,glide:.09,peak:.09,length:.12}),
+   open:(c,o,t)=>{voice(c,o,t,{from:440,peak:.075,length:.13});voice(c,o,t+.055,{from:659.25,peak:.075,length:.2})},
+   toggle:(c,o,t)=>{air(c,o,t,{from:2600,peak:.09,length:.016,q:2});air(c,o,t+.04,{from:1500,peak:.11,length:.022,q:2})},
+   pull:(c,o,t)=>air(c,o,t,{from:500,to:2300,glide:.14,peak:.08,attack:.07,length:.18,q:1.3}),
+   seat:(c,o,t)=>{voice(c,o,t,{from:170,to:62,glide:.07,peak:.3,length:.13});air(c,o,t,{from:2400,to:900,glide:.03,peak:.13,length:.035,q:.8});voice(c,o,t+.2,{from:987.77,peak:.035,length:.06});voice(c,o,t+.27,{from:1318.5,peak:.035,length:.11})},
+   batcomputer:(c,o,t)=>{air(c,o,t,{from:1900,peak:.12,length:.02,q:3});voice(c,o,t+.03,{type:'triangle',from:1046.5,peak:.04,length:.05})},
+   'vice-studio':(c,o,t)=>{air(c,o,t,{from:4200,to:1300,glide:.13,peak:.06,attack:.01,length:.15,q:.6});voice(c,o,t+.02,{from:392,to:523.25,glide:.09,peak:.05,length:.14})},
+   lumiere:(c,o,t)=>[659.25,783.99,987.77].forEach((f,i)=>voice(c,o,t+i*.038,{from:f,peak:.045,length:.09})),
+   detent:(c,o,t,level=.5)=>voice(c,o,t,{type:'triangle',from:330+level*560,peak:.04,length:.035}),
+   boot:(c,o,t)=>{
+     const h=hall(c,o);
+     air(c,o,t,{from:1600,to:140,glide:.3,peak:.09,attack:.03,length:.36,q:.8});
+     voice(c,o,t+.12,{from:38,to:74,glide:.95,peak:.2,attack:.7,length:1.1});
+     for(const detune of [1,1.011])voice(c,o,t+.18,{type:'sawtooth',from:55*detune,to:110*detune,glide:.95,peak:.045,attack:.8,length:1.02,cut:[130,1900,.95]});
+     air(c,o,t+.4,{from:260,to:5200,glide:.75,peak:.09,attack:.7,length:.8,q:1.4});
+     // Plasma: short blips that crowd together as the core grows.
+     for(let i=0,at=.2;at<1.06;i++,at+=.105-.0055*i){const f=230+430*Math.abs(Math.sin(i*2.7));voice(c,h,t+at,{type:'triangle',from:f*2.1,to:f*.7,glide:.07,peak:.018+.003*i,attack:.006,length:.1})}
+     const hit=t+1.12;
+     voice(c,o,hit,{from:150,to:34,glide:.32,peak:.3,attack:.006,length:.85});
+     air(c,h,hit,{from:6500,to:300,glide:.5,peak:.09,attack:.005,length:.5,type:'lowpass',q:.5});
+     CHORD.forEach((f,i)=>{voice(c,h,hit+.03+i*.03,{type:'triangle',from:f,peak:.05,attack:.02,length:2.2-i*.1});voice(c,h,hit+.03+i*.03,{from:f*2.003,peak:.017,attack:.01,length:1.5})});
+     voice(c,h,hit+.06,{from:1975.5,peak:.011,attack:.01,length:1.1});
+   },
+   reveal:(c,o,t)=>{const h=hall(c,o);CHORD.forEach(f=>voice(c,h,t,{type:'triangle',from:f,peak:.022,attack:.04,length:1}));air(c,o,t+.15,{from:300,to:3800,glide:.6,peak:.07,attack:.4,length:.8,q:.9})}
+ };
+ // Balance between sounds, so nothing jumps out.
+ const LEVEL={boot:.72,reveal:1,seat:1.1,open:1.2,pull:3,toggle:4,detent:2.6,batcomputer:2.4,'vice-studio':2,lumiere:1.3,press:1.8,back:1.8,move:2.4};
+ function render(name,c,o,t,...rest){const level=c.createGain();level.gain.value=LEVEL[name];level.connect(o);kit[name](c,level,t,...rest)}
+ let ctx,out;
+ function ready(){
+   if(!ctx){
+     try{ctx=new AudioContext()}catch{return null}
+     const limit=ctx.createDynamicsCompressor();out=ctx.createGain();out.connect(limit).connect(ctx.destination);
+   }
+   return ctx.state==='running'?Promise.resolve():ctx.resume();
+ }
+ // Browsers only allow sound after a click, tap or key. Late sounds are dropped, not queued.
+ function play(name,...rest){
+   if(!on()||document.hidden||!window.AudioContext)return;
+   if(!ctx&&name!=='reveal'&&navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;
+   const asked=performance.now(),start=()=>{if(performance.now()-asked<(name==='boot'||name==='reveal'?400:120))render(name,ctx,out,ctx.currentTime+.005,...rest)};
+   if(ctx?.state==='running')start();else ready()?.then(start,()=>{});
+ }
+ for(const type of ['pointerdown','keydown'])window.addEventListener(type,()=>{if(on())ready()?.catch(()=>{})},{capture:true,passive:true});
+
+ // Plain links and closing windows sound the same on both pages.
+ const leaving=a=>/\/portfolio\.html$|^\/(index\.html)?$/.test(new URL(a.href).pathname)&&new URL(a.href).pathname!==location.pathname;
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&!leaving(a)&&!a.id.startsWith('full'))play('press')},true);
+ document.addEventListener('close',e=>{if(e.target.matches?.('dialog'))play('back')},true);
+ // The dashboard already sounds its blades and rows; this fills in the controls that were silent.
+ document.addEventListener('click',e=>{
+   if(!document.getElementById('strip'))return;
+   const b=e.target.closest('button');if(!b)return;
+   if(b.matches('#finish,#music,#calm,#auto-preview,#notify'))play('toggle');
+   else if(b.matches('#settings'))play('open');
+   else if(b.matches('#read-all,[data-legend=select]'))play('press');
+ },true);
+ // Flipping dashboard screenshots, by arrow, swipe, thumbnail or controller. The first one opens with its own sound.
+ let slide='';
+ document.addEventListener('load',e=>{
+   if(!e.target.matches?.('.tour-stage img'))return;
+   if(slide&&slide!==e.target.src)play('move');
+   slide=e.target.src;
+ },true);
+ document.addEventListener('close',()=>{slide=''},true);
+ return {play,render,on,set(value){try{localStorage.setItem(KEY,value?'on':'off')}catch{}},fade(){if(out){out.gain.setTargetAtTime(0,ctx.currentTime,.03);setTimeout(()=>{out.gain.cancelScheduledValues(0);out.gain.value=1},900)}}};
+})();

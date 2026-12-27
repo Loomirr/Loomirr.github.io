@@ -66,6 +66,16 @@ window.mediaFeed = {
 
 window.homeStories = [
   {
+    "id": "vice-studio-trailer",
+    "title": "VIce Studio trailer",
+    "source": "VIce Studio",
+    "project": "VIce Studio",
+    "slide": "Save overview",
+    "image": "https://i.ytimg.com/vi/1ANmg1GoeOk/maxresdefault.jpg",
+    "video": "https://www.youtube.com/watch?v=1ANmg1GoeOk",
+    "description": "A free story mode save editor for GTA VI. Early Windows beta out now, full version coming soon. [See it on GitHub](https://github.com/Loomirr/VIceStudio)."
+  },
+  {
     "id": "launch",
     "title": "Loomirr.dev is live",
     "source": "Site news",
