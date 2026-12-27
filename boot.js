@@ -119,11 +119,22 @@ void main(){
  }
  function clear(){run?.box.remove();run=null}
 
- function arrive(){
-   const {box,g}=stage(),end=LENGTH/1000;let start=0;
-   run={box,skip(){start=-1e6}};
-   sound?.play('reveal');
-   pose(end,g,box);
+ // Open onto the page. A direct visit plays the whole sequence first, starting from black.
+ function arrive(intro){
+   const {box,g}=stage(),end=LENGTH/1000;let start=0,clock=intro?.34:end,last=0;
+   run={box,skip(){if(intro){intro=false;start=performance.now()-220}else start=-1e6}};
+   if(!intro)sound?.play('reveal');
+   pose(clock,g,box);
+   const boot=now=>{
+     if(!intro)return requestAnimationFrame(tick);
+     // Hold on the energy core until the logo has loaded, but never for long.
+     const step=last?Math.min(.1,(now-last)/1000):0;
+     held+=clock>=1?step:0;last=now;
+     if(clock<1||logo.complete||held>2)clock+=step;
+     if(clock>=end)intro=false;
+     pose(Math.min(clock,end),g,box);requestAnimationFrame(boot);
+   };
+   let held=0;
    const tick=now=>{
      start||=now;
      const t=clamp((now-start-220)/680),open=t*t;
@@ -134,14 +145,16 @@ void main(){
      box.style.maskImage=box.style.webkitMaskImage=t?`radial-gradient(circle farthest-corner,transparent ${Math.max(0,hole-14)}%,#000 ${hole+6}%)`:'none';
      requestAnimationFrame(tick);
    };
-   const ready=()=>requestAnimationFrame(tick);
+   const ready=()=>requestAnimationFrame(boot);
+   if(intro){requestAnimationFrame(boot);return}
    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
  }
 
  window.LoomirrBoot={leave};
  let arrived=0;
  try{arrived=Number(sessionStorage.getItem(FLAG));sessionStorage.removeItem(FLAG)}catch{}
- if(arrived&&Date.now()-arrived<20000&&!still())arrive();
+ if(arrived&&Date.now()-arrived<20000){if(!still())arrive()}
+ else if(here==='portfolio'&&!still()&&performance.getEntriesByType('navigation')[0]?.type==='navigate')arrive(true);
 
  window.addEventListener('click',e=>{
    const link=e.target.closest?.('a[href]');
