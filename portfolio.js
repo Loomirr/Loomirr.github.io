@@ -28,7 +28,7 @@
  const inks=['#b4f539','#ffda20','#ff86cd','#72eddb'];
 
  // The board's 14 x 2 character display, drawn dot by dot.
- const FONT={A:'7e1111117e',B:'7f49494936',C:'3e41414122',D:'7f4141221c',E:'7f49494941',I:'00417f4100',L:'7f40404040',M:'7f020c027f',N:'7f0408107f',O:'3e4141413e',P:'7f09090906',R:'7f09192946',S:'4649494931',T:'01017f0101',U:'3f4040403f',V:'1f2040201f',W:'3f4038403f','0':'3e5149453e','1':'00427f4000','2':'4261514946','3':'2141454b31','4':'1814127f10','5':'2745454539','6':'3c4a494930','7':'0171090503','8':'3649494936','9':'064949291e','/':'2010080402','#':'147f147f14','+':'08083e0808','.':'0060600000'};
+ const FONT={F:'7f09090901',G:'3e4149497a',H:'7f0808087f',K:'7f08142241',X:'6314081463',Y:'0708700807',A:'7e1111117e',B:'7f49494936',C:'3e41414122',D:'7f4141221c',E:'7f49494941',I:'00417f4100',L:'7f40404040',M:'7f020c027f',N:'7f0408107f',O:'3e4141413e',P:'7f09090906',R:'7f09192946',S:'4649494931',T:'01017f0101',U:'3f4040403f',V:'1f2040201f',W:'3f4038403f','0':'3e5149453e','1':'00427f4000','2':'4261514946','3':'2141454b31','4':'1814127f10','5':'2745454539','6':'3c4a494930','7':'0171090503','8':'3649494936','9':'064949291e','/':'2010080402','#':'147f147f14','+':'08083e0808','.':'0060600000'};
  const screens=[['00 LOOMIRR','C# + RUST'],['01 BATCOMPUTER','C# .NET UE5'],['02 VICE STUDIO','RUST'],['03 LUMIERE','RUST WIN 11']];
  function dots(canvas,lines,columns,on,off){
    const ink=canvas.getContext('2d');
@@ -44,11 +44,18 @@
      }
    }));
  }
- let writing=0;
- function display(lines){
-   clearInterval(writing);
+ const EMPTY=['NO CARTRIDGE','INSERT ONE'];
+ let writing=0,blinking=0,verb='CLICK';
+ // Between facts, the display says how to start the cartridge.
+ function idle(){
+   clearInterval(blinking);
+   if(reduced.matches||art<0)return;
+   let on=false;blinking=setInterval(()=>{if(document.hidden||art<0)return;on=!on;display([screens[art][0],on?verb+' TO LOAD':screens[art][1]],true)},3200);
+ }
+ function display(lines,keep){
+   clearInterval(writing);if(!keep)idle();
    let shown=reduced.matches?14:0;
-   const write=()=>{dots(byId('lcd'),lines.map(l=>l.slice(0,shown)),14,'#d6ff6b','#22401a55');if(shown++>=14)clearInterval(writing)};
+   const write=()=>{dots(byId('lcd'),lines.map((l,i)=>keep&&!i?l:l.slice(0,shown)),14,'#d6ff6b','#22401a55');if(shown++>=14)clearInterval(writing)};
    write();
    if(!reduced.matches)writing=setInterval(write,22);
  }
@@ -56,11 +63,11 @@
 
  // Carry a mini cartridge between its spot on the mat and the board.
  let flights=[],timers=[];
- function fly(home,inbound){
-   const spot=home.getBoundingClientRect(),dock=model.getBoundingClientRect();
+ function fly(home,inbound,from){
+   const spot=from||home.getBoundingClientRect(),dock=model.getBoundingClientRect();
    if(dock.top>innerHeight||dock.bottom<0||!spot.width)return;
    const ghost=home.cloneNode(true);
-   ghost.className+=' ghost';ghost.removeAttribute('data-on');ghost.removeAttribute('href');ghost.setAttribute('aria-hidden','true');
+   ghost.className+=' ghost';ghost.removeAttribute('data-on');ghost.removeAttribute('data-lifted');ghost.removeAttribute('href');ghost.setAttribute('aria-hidden','true');
    Object.assign(ghost.style,{left:spot.left+'px',top:spot.top+'px',width:spot.width+'px',rotate:'none'});
    const dx=dock.left+dock.width/2-spot.left-spot.width/2,dy=dock.top+dock.height/2-spot.top-spot.height/2,grow=dock.width/spot.width;
    const rest={transform:'none'},mid={transform:`translate(${dx*.5}px,${dy*.5-70}px) scale(${(1+grow)/2*1.12}) rotate(${inbound?9:-9}deg)`,offset:.5},there={transform:`translate(${dx}px,${dy-34}px) scale(${grow}) rotate(3deg)`};
@@ -69,16 +76,17 @@
    flight.onfinish=()=>ghost.remove();
    flights.push(ghost);
  }
- function load(i){
+ let spare=0;
+ function load(i,hand){
    if(i===art)return;
    const from=art;
-   art=i;
+   art=i;delete rig.dataset.empty;rig.dataset.busy='';
    sfx(reduced.matches?'seat':'pull');
    timers.forEach(clearTimeout);timers=[];
    flights.forEach(g=>g.remove());flights=[];
    model.getAnimations().forEach(a=>a.cancel());delete rig.dataset.seat;
    const homes=n=>tapes.find(t=>Number(t.dataset.cart)===n);
-   if(!reduced.matches){if(homes(from))fly(homes(from),false);if(homes(i))fly(homes(i),true)}
+   if(!reduced.matches){if(homes(from))fly(homes(from),false);if(homes(i))fly(homes(i),true,hand)}
    const label=byId('cart-logo');
    label.src=artworks[art];
    byId('cart-no').textContent=String(art).padStart(2,'0');
@@ -89,7 +97,7 @@
    const name=art?data[art-1].name:'Loomirr';
    byId('cart-status').textContent=name+' cartridge';
    cart.setAttribute('aria-label','Load the '+name+' cartridge');
-   if(reduced.matches)return display(screens[art]);
+   if(reduced.matches){delete rig.dataset.busy;return display(screens[art])}
    const wait=flights.length&&homes(i)?370:120;
    display(['','']);
    model.animate([{opacity:0},{opacity:0}],{duration:wait});
@@ -98,29 +106,94 @@
      model.animate([{translate:'0 -10%',opacity:homes(i)?1:0,easing:'cubic-bezier(.6,0,.9,.5)'},{translate:'0 5.5%',opacity:1,offset:.42},{translate:'0 5.5%',offset:.72},{translate:'0 0'}],{duration:460});
      rig.dataset.seat='';
      motion(rig,[{translate:'0 0',offset:.38},{translate:'0 5px',offset:.46},{translate:'0 0',offset:.62},{translate:'0 0'}],460);
-     timers.push(setTimeout(()=>{sfx('seat');rumble(.7,70)},185),setTimeout(()=>display(screens[art]),200),setTimeout(()=>delete rig.dataset.seat,400));
+     timers.push(setTimeout(()=>{sfx('seat');rumble(.7,70)},185),setTimeout(()=>display(screens[art]),200),setTimeout(()=>{delete rig.dataset.seat;delete rig.dataset.busy},400));
    },wait));
  }
- const cycle=()=>load((art+1)%artworks.length);
+ const cycle=()=>load(((art<0?spare:art)+1)%artworks.length);
+ // Pop the cartridge out. Project cartridges fly back to their place on the mat.
+ function eject(){
+   if(art<0)return;
+   timers.forEach(clearTimeout);timers=[];flights.forEach(g=>g.remove());flights=[];
+   model.getAnimations().forEach(a=>a.cancel());delete rig.dataset.seat;delete rig.dataset.busy;
+   const home=tapes.find(t=>Number(t.dataset.cart)===art),out=()=>{if(art<0)rig.dataset.empty=''};
+   spare=art;art=-1;reset();sfx('eject');rumble(.4,60);
+   for(const t of tapes)t.removeAttribute('data-on');
+   hero.style.setProperty('--hot',inks[0]);
+   cart.setAttribute('aria-label','Put the '+(spare?data[spare-1].name:'Loomirr')+' cartridge back');
+   byId('cart-status').textContent='Cartridge ejected';display(EMPTY);
+   if(reduced.matches)return out();
+   const pop=[{translate:'0 0',easing:'cubic-bezier(.2,.8,.3,1)'},{translate:'0 -9%',offset:.35}];
+   if(home){
+     model.animate([...pop,{translate:'0 -9%'}],{duration:190});
+     timers.push(setTimeout(()=>{out();home.dataset.lifted='';fly(home,false);setTimeout(()=>delete home.dataset.lifted,380)},180));
+   }else{model.animate([...pop,{translate:'14% -46%',rotate:'9deg',opacity:0,easing:'ease-in'}],{duration:420});timers.push(setTimeout(out,400))}
+ }
  cart.disabled=false;
  byId('hint').hidden=false;byId('how').hidden=false;
  byId('hint').onclick=cycle;
- if(reduced.matches)byId('how').textContent='Click the cartridge to go to its project, or press the orange button to swap.';
- else if(matchMedia('(pointer:coarse)').matches)byId('how').textContent='Tap the cartridge to load it. Drag to tilt, or tap the orange button to swap.';
- // Pointing at a label plugs in that project's cartridge.
- for(const t of tapes){
-   t.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')load(Number(t.dataset.cart))});
-   t.addEventListener('focus',()=>load(Number(t.dataset.cart)));
+ // Name the control the visitor is actually using.
+ let way='';
+ function speak(next){
+   if(way===next)return;way=next;verb={mouse:'CLICK',touch:'TAP',pad:'PRESS A'}[next];
+   byId('cue').textContent={mouse:'Click to load',touch:'Tap to load',pad:'Press A to load'}[next];
+   byId('slot-tip').textContent={mouse:'Drop one here, or click to put it back',touch:'Tap to put it back',pad:'Press A to put it back'}[next];
+   byId('how').textContent={mouse:'Click the cartridge to load it. Right-click to eject.',touch:'Tap the cartridge to load it. Hold to eject.',pad:'A loads the cartridge, Y ejects it, X swaps.'}[next]+(reduced.matches||next==='pad'?'':' Drag to tilt.');
  }
- // Clicking the loaded cartridge runs it: the label turns to binary and becomes the project.
+ speak(matchMedia('(pointer:coarse)').matches?'touch':'mouse');document.querySelector('.load-cue').hidden=false;
+ document.addEventListener('pointerdown',e=>speak(e.pointerType==='touch'?'touch':'mouse'));
+ // Small cartridges: click to plug in, or carry one over to the board. Its empty place ejects it again.
+ for(const t of tapes){
+   const n=Number(t.dataset.cart);let grab=null,held=null,carried=false;
+   t.draggable=false;t.setAttribute('role','button');t.ondragstart=e=>e.preventDefault();
+   const over=e=>{const b=rig.getBoundingClientRect();return e.clientX>b.left&&e.clientX<b.right&&e.clientY>b.top&&e.clientY<b.bottom};
+   const drop=(e,cancelled)=>{
+     if(!held){grab=null;return}
+     const spot=held.getBoundingClientRect(),hit=!cancelled&&over(e);
+     held.remove();held=grab=null;delete rig.dataset.drop;delete document.body.dataset.carrying;delete t.dataset.lifted;
+     if(hit)return load(n,spot);
+     sfx('back');if(reduced.matches)return;
+     const place=t.getBoundingClientRect();
+     t.animate([{transform:`translate(${spot.left-place.left}px,${spot.top-place.top}px) scale(${spot.width/place.width})`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'});
+   };
+   t.addEventListener('pointerdown',e=>{carried=false;if(e.pointerType==='touch'||e.button||n===art)return;grab={x:e.clientX,y:e.clientY,box:t.getBoundingClientRect(),id:e.pointerId}});
+   t.addEventListener('pointermove',e=>{
+     if(!grab)return;
+     const dx=e.clientX-grab.x,dy=e.clientY-grab.y;
+     if(!held){
+       if(Math.hypot(dx,dy)<7)return;
+       carried=true;t.setPointerCapture(grab.id);held=t.cloneNode(true);held.classList.add('held');held.removeAttribute('href');held.setAttribute('aria-hidden','true');
+       Object.assign(held.style,{left:grab.box.left+'px',top:grab.box.top+'px',width:grab.box.width+'px'});t.parentElement.append(held);t.dataset.lifted='';document.body.dataset.carrying='';sfx('pull');
+     }
+     const on=over(e);if(on!=='drop' in rig.dataset)rig.toggleAttribute('data-drop',on);
+     held.style.transform=`translate(${dx}px,${dy}px) scale(${on?1.35:1.12}) rotate(${Math.max(-9,Math.min(9,e.movementX*.8))}deg)`;
+   });
+   t.addEventListener('pointerup',e=>drop(e));t.addEventListener('pointercancel',e=>drop(e,true));
+   t.addEventListener('click',e=>{
+     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+     e.preventDefault();if(carried){carried=false;return}
+     if(n===art)eject();else load(n);
+     const b=rig.getBoundingClientRect();if(b.top+b.height*.6>innerHeight)rig.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});
+   });
+ } // Clicking the loaded cartridge runs it: the label turns to binary and becomes the project.
  function start(){
+   if(art<0)return load(spare);
    window.LoomirrLoad.play(art,cart.querySelector('.label-art'),byId('cart-logo'),place=>{
      (place.querySelector('.open-work')||place.querySelector('a,button'))?.focus({preventScroll:true});
    });
  }
  cart.addEventListener('click',e=>{if(!moved||!e.detail){rumble(.5,130);start()}moved=false});
+ // Eject: right-click, press and hold, Delete, or Y on a controller. Arrow keys swap.
+ let hold=0;
+ cart.addEventListener('contextmenu',e=>{e.preventDefault();if(!hold)eject()});
+ cart.addEventListener('keydown',e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+   if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();eject()}
+   else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(!e.repeat)load(((art<0?spare:art)+(e.key==='ArrowRight'?1:artworks.length-1))%artworks.length)}
+ });
+ const release=()=>{clearTimeout(hold);hold=0};
  cart.onpointerdown=e=>{
    if(!e.isPrimary||e.button!==0)return;
+   if(e.pointerType==='touch'){release();hold=setTimeout(()=>{if(!moved){moved=true;eject()}},520)}
    down={x:e.clientX,y:e.clientY};moved=false;
    cart.setPointerCapture(e.pointerId);cart.dataset.drag='';
  };
@@ -133,7 +206,7 @@
    const box=model.getBoundingClientRect();
    const x=(e.clientX-(down?.x??box.left+box.width/2))/box.width;
    const y=(e.clientY-(down?.y??box.top+box.height/2))/box.height;
-   if(down&&Math.hypot(x,y)*box.width>6)moved=true;
+   if(down&&Math.hypot(x,y)*box.width>6){moved=true;clearTimeout(hold)}
    if(reduced.matches)return;
    const range=(n,lo,hi)=>Math.max(lo,Math.min(n,hi));
    cart.style.setProperty('--ry',range(-13+x*(down?130:24),-61,54)+'deg');
@@ -141,7 +214,7 @@
    cart.style.setProperty('--shine',range(24+x*95,0,100)+'%');
  };
  cart.onpointerleave=()=>{if(!down)reset()};
- cart.onpointerup=cart.onpointercancel=reset;
+ cart.onpointerup=cart.onpointercancel=()=>{reset();setTimeout(release,60)};
 
  byId('print').hidden=false;
  byId('print').onclick=()=>{sfx('press');window.print()};
@@ -358,6 +431,7 @@
    }else{
      if(name==='b')return backToDashboard();
      if(name==='x')return cycle();
+     if(name==='y'&&document.activeElement===cart)return art<0?load(spare):eject();
      if(name==='y')return current()?.querySelector('.open-work:not([hidden])')?.click();
      if(name==='lb'||name==='rb')return section(name==='lb'?-1:1);
      if(name==='lt'||name==='rt')return current()?.querySelector(name==='lt'?'.back-step':'.next-step')?.click();
@@ -388,7 +462,7 @@
    lit(down.length?LAMP[down[0]]:scroll||tilt?'scroll':'');
    if(last){
      const fresh=down.find(k=>!last[k]);
-     if(fresh||scroll||tilt){document.body.dataset.gamepad='';hints.hidden=false}
+     if(fresh||scroll||tilt){document.body.dataset.gamepad='';hints.hidden=false;speak('pad')}
      if(window.LoomirrLoad.active){if(fresh)window.LoomirrLoad.skip();held=null}
      else if(fresh){press(fresh);held=DIRS[fresh]?fresh:null;repeat=now+380}
      else if(held&&!state[held])held=null;
@@ -404,7 +478,7 @@
      hints.toggleAttribute('data-view',viewer.open);
      hints.toggleAttribute('data-end',!viewer.open&&byId('connect').getBoundingClientRect().top<innerHeight-70);
      if(hints.parentElement!==(viewer.open?viewer:document.body))(viewer.open?viewer:document.body).append(hints);
-     byId('hint-a').textContent=el===cart?'Load':'Select';byId('hint-b').textContent=viewer.open?'Close':'Dashboard';
+     byId('hint-a').textContent=el===cart?(art<0?'Insert':'Load'):'Select';byId('hint-y').textContent=el===cart?(art<0?'Insert':'Eject'):'Gallery';byId('hint-b').textContent=viewer.open?'Close':'Dashboard';
    }
    last=state;frame=requestAnimationFrame(poll);
  }

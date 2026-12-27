@@ -33,6 +33,7 @@ window.LoomirrSound=(()=>{
    toggle:(c,o,t)=>{air(c,o,t,{from:2600,peak:.09,length:.016,q:2});air(c,o,t+.04,{from:1500,peak:.11,length:.022,q:2})},
    pull:(c,o,t)=>air(c,o,t,{from:500,to:2300,glide:.14,peak:.08,attack:.07,length:.18,q:1.3}),
    seat:(c,o,t)=>{voice(c,o,t,{from:170,to:62,glide:.07,peak:.3,length:.13});air(c,o,t,{from:2400,to:900,glide:.03,peak:.13,length:.035,q:.8});voice(c,o,t+.2,{from:987.77,peak:.035,length:.06});voice(c,o,t+.27,{from:1318.5,peak:.035,length:.11})},
+   eject:(c,o,t)=>{air(c,o,t,{from:1700,peak:.16,length:.025,q:1.5});voice(c,o,t,{from:92,to:210,glide:.08,peak:.16,length:.12});air(c,o,t+.05,{from:700,to:2500,glide:.14,peak:.09,attack:.05,length:.19,q:1.2});voice(c,o,t+.12,{from:783.99,peak:.03,length:.06});voice(c,o,t+.19,{from:523.25,peak:.03,length:.12})},
    batcomputer:(c,o,t)=>{air(c,o,t,{from:1900,peak:.12,length:.02,q:3});voice(c,o,t+.03,{type:'triangle',from:1046.5,peak:.04,length:.05})},
    'vice-studio':(c,o,t)=>{air(c,o,t,{from:4200,to:1300,glide:.13,peak:.06,attack:.01,length:.15,q:.6});voice(c,o,t+.02,{from:392,to:523.25,glide:.09,peak:.05,length:.14})},
    lumiere:(c,o,t)=>[659.25,783.99,987.77].forEach((f,i)=>voice(c,o,t+i*.038,{from:f,peak:.045,length:.09})),
@@ -65,7 +66,7 @@ window.LoomirrSound=(()=>{
    reveal:(c,o,t)=>{const h=hall(c,o);CHORD.forEach(f=>voice(c,h,t,{type:'triangle',from:f,peak:.022,attack:.04,length:1}));air(c,o,t+.15,{from:300,to:3800,glide:.6,peak:.07,attack:.4,length:.8,q:.9})}
  };
  // Balance between sounds, so nothing jumps out.
- const LEVEL={boot:.72,load:.95,reveal:1,seat:1.1,open:1.2,pull:3,toggle:4,detent:2.6,batcomputer:2.4,'vice-studio':2,lumiere:1.3,press:1.8,back:1.8,move:2.4};
+ const LEVEL={boot:.72,load:.95,reveal:1,seat:1.1,eject:1.2,open:1.2,pull:3,toggle:4,detent:2.6,batcomputer:2.4,'vice-studio':2,lumiere:1.3,press:1.8,back:1.8,move:2.4};
  function render(name,c,o,t,...rest){const level=c.createGain();level.gain.value=LEVEL[name];level.connect(o);kit[name](c,level,t,...rest)}
  let ctx,out;
  function ready(){

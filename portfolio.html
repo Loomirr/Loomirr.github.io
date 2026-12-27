@@ -9,16 +9,19 @@
 <meta name="description" content="Explore the design of Batcomputer, VIce Studio and Lumiere, with annotated screenshots, documentation and public source code.">
 <meta property="og:title" content="Loomirr · Developer &amp; game modder">
 <meta property="og:description" content="C# and Rust desktop tools for game modding, save editing, audio and lighting.">
-<meta property="og:image" content="https://loomirr.dev/assets/LoomSiteHeader.png?v=0c756b400d">
-<meta property="og:image:alt" content="Loomirr wordmark over green light">
+<meta property="og:image" content="https://loomirr.dev/assets/loomirr-card-portfolio.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Loomirr workbench with a game cartridge plugged into a green circuit board, next to Batcomputer, VIce Studio and Lumiere cartridges">
 <meta property="og:url" content="https://loomirr.dev/portfolio.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#45145e">
 <link rel="canonical" href="https://loomirr.dev/portfolio.html">
 <link rel="icon" href="assets/loomirr-icon.svg">
-<script src="sounds.js?v=bench2"></script><script src="boot.js?v=bench2"></script>
-<link rel="stylesheet" href="portfolio.css?v=bench2">
+<script src="sounds.js?v=bench3"></script><script src="boot.js?v=bench2"></script>
+<link rel="stylesheet" href="portfolio.css?v=bench3">
 <link rel="alternate" type="application/rss+xml" href="https://loomirr.dev/updates.xml" title="Loomirr announcements">
 </head>
 <body id="top">
@@ -38,7 +41,7 @@
    <h1 id="name"><img src="assets/bench-wordmark.webp" width="2400" height="372" alt="Loomirr" fetchpriority="high"></h1>
    <div class="intro">
     <p class="line">I make game mods. When I can’t find the tool I need, I build it in C# or Rust.</p>
-    <nav class="carts" aria-label="Jump to a project">
+    <nav class="carts" aria-label="Project cartridges">
      <a href="#batcomputer" data-cart="1" class="c-bat"><span class="lab"><img src="assets/d78b3cfcecec2baf.webp" width="1440" height="252" alt="Batcomputer"><b>Suit workshop</b></span></a>
      <a href="#vice-studio" data-cart="2" class="c-vice"><span class="lab"><img src="assets/1ddb8643969a86cb.webp" width="1440" height="810" alt="VIce Studio"><b>Save editor</b></span></a>
      <a href="#lumiere" data-cart="3" class="c-lumi"><span class="lab"><img src="assets/5557f865eec25f0b.webp" width="1440" height="362" alt="Lumiere"><b>Audio and lights</b></span></a>
@@ -67,9 +70,11 @@
       </span>
      </button>
     </div>
+    <div class="load-cue" aria-hidden="true" hidden><svg viewBox="0 0 12 12"><path d="M3 1.600v8.800L10.500 6z"/></svg><span id="cue">Click to load</span></div>
+    <div class="slot" aria-hidden="true"><b>No cartridge</b><span id="slot-tip">Drop one here</span></div>
     <div class="socket" aria-hidden="true"></div>
     <button type="button" id="hint" aria-label="Swap cartridge" hidden></button>
-    <p class="how" id="how" hidden>Click the cartridge to load it. Drag to tilt, or press the orange button to swap.</p>
+    <p class="how" id="how" hidden>Click the cartridge to load it. Right-click to eject. Drag to tilt.</p>
     <span class="sr" id="cart-status" role="status"></span>
    </div>
    <img class="prop driver" src="assets/bench-driver.webp" width="1100" height="330" alt="">
@@ -170,7 +175,7 @@
  <nav aria-label="Community"><a href="https://github.com/Loomirr"><img src="assets/bench-jack-a.webp" width="180" height="180" alt="">GitHub</a><a href="https://discord.gg/63v2KeR2b4"><img src="assets/bench-jack-b.webp" width="180" height="180" alt="">Discord</a><a href="https://www.nexusmods.com/profile/Loomir"><img src="assets/bench-jack-c.webp" width="180" height="180" alt="">Nexus Mods</a></nav></div>
  <div class="end"><a href="/">Back to dashboard</a><a href="https://loomirr.dev/updates.xml">RSS</a><a href="https://loomirr.dev/privacy.html">Privacy</a><a href="#top">Back to top</a></div>
 </div></footer>
-<div id="pad-hints" aria-hidden="true" hidden><span><i class="a">A</i><b id="hint-a">Select</b></span><span><i class="b">B</i><b id="hint-b">Dashboard</b></span><span class="page-only"><i class="x">X</i><b>Swap</b></span><span class="page-only"><i class="y">Y</i><b>Gallery</b></span><span class="page-only"><i class="k">LB</i><i class="k">RB</i><b>Sections</b></span><span><i class="k">LT</i><i class="k">RT</i><b>Screens</b></span></div>
+<div id="pad-hints" aria-hidden="true" hidden><span><i class="a">A</i><b id="hint-a">Select</b></span><span><i class="b">B</i><b id="hint-b">Dashboard</b></span><span class="page-only"><i class="x">X</i><b>Swap</b></span><span class="page-only"><i class="y">Y</i><b id="hint-y">Gallery</b></span><span class="page-only"><i class="k">LB</i><i class="k">RB</i><b>Sections</b></span><span><i class="k">LT</i><i class="k">RT</i><b>Screens</b></span></div>
 <dialog id="viewer" aria-labelledby="project-title">
  <header><span id="viewer-label">Project</span><button type="button" id="close" aria-label="Close project"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></header>
  <div class="case">
@@ -182,5 +187,5 @@
   <div class="reading"><h2 id="project-title"></h2><div id="summary"></div><div id="scene"><h3></h3><p></p></div><div class="actions" id="destinations"></div></div>
  </div>
 </dialog>
-<script src="portfolio-data.js"></script><script src="projects.js"></script><script src="load.js?v=bench1"></script><script src="portfolio.js?v=bench2"></script>
+<script src="portfolio-data.js"></script><script src="projects.js"></script><script src="load.js?v=bench1"></script><script src="portfolio.js?v=bench3"></script>
 </body></html>
