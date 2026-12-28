@@ -24,7 +24,8 @@ window.LoomirrMusic=(()=>{
    work:{pad:.65,keys:.45,arp:.85,bells:.3,bass:.95,beat:.75},
    news:{pad:.75,keys:.55,arp:.35,bells:.95,bass:.8,beat:.3},
    links:{pad:1,keys:.25,arp:.3,bells:.6,bass:.45,beat:0},
-   lab:{pad:.6,keys:.8,arp:.6,bells:.45,bass:1,beat:.95}
+   lab:{pad:.6,keys:.8,arp:.6,bells:.45,bass:1,beat:.95},
+   sites:{pad:.85,keys:.6,arp:.5,bells:.8,bass:.7,beat:.45}
  };
  const SONGS={
    blades:{name:'Blades',note:'Follows the page you are on',bpm:76,chords:CHORDS,phrases:PHRASES,tint:[.42,1,.10]},

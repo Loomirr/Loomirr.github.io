@@ -184,7 +184,13 @@ function newsMenu(){
  '<article class="split-note newsart" aria-live="polite"><div class="note-art"></div><h2></h2><p></p></article>'+
  '<button class="library-tray"><i aria-hidden="true"></i><span></span></button>';
 }
+// Every site in the family. To add one, add it to the Sites blade in portfolio-data.js.
+function sitesMenu(blade){
+ const rows=blade.sites.map((s,i)=>'<a class="split-row" data-site="'+i+'" href="'+safeURL(s.href)+'"><img alt="" src="'+h(s.image)+'"><span><small>'+h(s.kind)+'</small>'+h(s.name)+'</span></a>').join('');
+ return '<div class="split-menu"><div class="split-list bulletin">'+rows+'</div></div><article class="split-note newsart" aria-live="polite"><div class="note-art"></div><h2></h2><strong class="site-address"></strong><p></p></article><button class="library-tray"><i aria-hidden="true"></i><span></span></button>';
+}
 function content(blade){
+ if(blade.type==='sites')return sitesMenu(blade);
  if(blade.type==='news')return newsMenu();
  if(blade.type==='split')return splitContent(blade);
  if(blade.type==='projects')return '<div class="project-selector"><div class="menu" id="project-list" role="group" aria-label="Project selection"></div><div class="project-shots"></div><button class="project-next" type="button" aria-label="Next project"><span aria-hidden="true"></span></button></div><article class="preview" id="project-preview" aria-live="polite"></article>';
@@ -916,6 +922,13 @@ function choose(row){
    else if(row.offsetTop+row.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=row.offsetTop+row.offsetHeight-list.clientHeight;
    return;
  }
+ if(row.hasAttribute('data-site')){
+   const site=section.sites[row.dataset.site];
+   note.scrollTop=0;art.replaceChildren(row.querySelector('img').cloneNode());
+   note.querySelector('h2').textContent=site.name;note.querySelector('.site-address').textContent=site.address;note.querySelector('p').textContent=site.text;
+   blade.querySelector('.library-tray span').textContent='Visit '+(site.name==='Portfolio'?'the portfolio':site.name);
+   return;
+ }
  if(row.hasAttribute('data-library')){
    mediaLibrary.preview(row,note);
    return;
@@ -964,7 +977,7 @@ strip.addEventListener('pointermove',e=>{
 strip.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||strip.dataset.swiped)return;
  if(b===touchStory && e.detail){touchStory=null;choose(b);return}
- if(b.matches('#leaf-news .library-tray')){b.closest('.leaf').querySelector('.chosen')?.click();return}
+ if(b.matches(':is(#leaf-news,#leaf-sites) .library-tray')){b.closest('.leaf').querySelector('.chosen')?.click();return}
  if(b.hasAttribute('data-news')){
    dashboardPrefs.mark(+b.dataset.news);
    if(b.hasAttribute('data-link')){location.assign(window.homeStories[b.dataset.news].link);return}

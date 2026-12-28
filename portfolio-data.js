@@ -191,6 +191,44 @@ window.LOOMIRR_PORTFOLIO = {
       "noteTitle": "Inside the tools",
       "text": "Select a project to open its gallery. Use the arrows to compare screens, or select a screenshot to enlarge it.",
       "actions": []
+    },
+    {
+      "id": "sites",
+      "type": "sites",
+      "label": "Sites",
+      "title": "Loomirr Sites",
+      "tone": 176,
+      "color": "#0c8f86",
+      "header": "full",
+      "surface": {
+        "highlight": "#35bdb0",
+        "body": "#0d8f87",
+        "shade": "#076a68",
+        "rim": "#033638",
+        "headerLight": "#2fa89f",
+        "headerDark": "#055552",
+        "footerLight": "#0b7d77",
+        "footerDark": "#033f40"
+      },
+      "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18m-9 9h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18",
+      "sites": [
+        {
+          "name": "Portfolio",
+          "kind": "Loomirr",
+          "href": "portfolio.html",
+          "address": "loomirr.dev/portfolio.html",
+          "image": "assets/loomirr-card-portfolio.jpg",
+          "text": "Plug in a cartridge, flip through real screens and see how each tool was made."
+        },
+        {
+          "name": "VIce Studio",
+          "kind": "GTA VI save editor",
+          "href": "https://loomirr.dev/VIceStudio/",
+          "address": "loomirr.dev/VIceStudio",
+          "image": "assets/vice-studio-site-card.jpg",
+          "text": "Slide in seven tapes to see the app, drag the before and after pictures and get the free Windows beta."
+        }
+      ]
     }
   ],
   "optionalSpotlight": {
