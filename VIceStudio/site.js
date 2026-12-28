@@ -69,7 +69,7 @@
  const shelf=$('shelf'),btns=TAPES.map((t,i)=>{const b=document.createElement('button');b.type='button';b.className='tape';b.style.setProperty('--c',t.c);b.innerHTML=`<i></i><span><img src="assets/sleeve-${t.art}.webp" width="360" height="504" alt="" loading="lazy" draggable="false"><b>${t.name}</b></span>`;b.setAttribute('aria-label',`Play tape ${i+1}, ${t.name}`);b.addEventListener('click',()=>tape===i?eject():insert(i));shelf.append(b);return b});
  const slot=$('slot'),edge=$('edge'),glass=$('glass'),pic=$('pic');
  function marks(){btns.forEach((b,i)=>b.setAttribute('aria-pressed',i===tape));slot.toggleAttribute('data-empty',tape<0);if(tape>=0){edge.style.setProperty('--c',TAPES[tape].c);edge.firstChild.textContent=TAPES[tape].name}
-  const none=tape<0||tape===FILM;$('grow').hidden=none;$('blank').hidden=tape>=0;$('poster').hidden=tape!==FILM;pic.hidden=none;$('film').hidden=true;$('film').replaceChildren()}
+  const none=tape<0||tape===FILM;$('grow').hidden=none;$('blank').hidden=tape>=0;$('poster').hidden=tape!==FILM;pic.hidden=none;$('film').hidden=true;$('film').replaceChildren();if(film){film=false;music()}}
  function say(title,cap){const [b,s]=$('now').querySelectorAll('b,span');b.textContent=title+'.';s.textContent=cap}
  const ready=load;
  function show(){
@@ -109,8 +109,17 @@
   if(next!==tape)return insert(next,next===FILM?undefined:to);at=to;const mine=++run;snow.style.opacity=0;sfx('move');ready(ALL[at].src).then(()=>{if(mine===run){show();noise(160,mine)}});
  }
  $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('eject').onclick=()=>tape<0?insert(0):eject();
- $('play').onclick=()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/1ANmg1GoeOk?autoplay=1&rel=0';f.title='VIce Studio trailer';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';$('film').replaceChildren(f);$('film').hidden=false;$('poster').hidden=true;vfd('Trailer','Playing');f.focus()};
- const knob=$('sound');function volume(){knob.setAttribute('aria-pressed',!FX||FX.on())}knob.onclick=()=>{FX?.set(!FX.on());volume();sfx('toggle')};volume();
+ $('play').onclick=()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/1ANmg1GoeOk?autoplay=1&rel=0';f.title='VIce Studio trailer';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';$('film').replaceChildren(f);$('film').hidden=false;$('poster').hidden=true;vfd('Trailer','Playing');film=true;music();f.focus()};
+ // Night Drive, played live by the dashboard's music engine. Shares its on/off and volume settings.
+ const M=window.LoomirrMusic,tune=$('tune'),keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};let wants=keep('loomirr:music')!=='off',film=false;
+ if(M){M.select('night');M.volume((keep('loomirr:music-volume')??16)/100);M.on(()=>tune.setAttribute('aria-pressed',M.playing))}else tune.hidden=true;
+ const music=()=>{if(!M)return;if(wants&&!film&&!document.hidden)M.start().then(()=>{if(!wants||film||document.hidden)M.stop()},()=>{});else M.stop()};
+ function setMusic(on){wants=on;keep('loomirr:music',on?'on':'off');music()}
+ tune.onclick=()=>setMusic(!M.playing);
+ // Browsers only allow sound after a click, tap or key, so the first one starts it.
+ for(const type of ['pointerup','click','keydown'])addEventListener(type,e=>{if(wants&&!film&&M&&!M.playing&&!e.target.closest?.('#tune,#sound,#play'))music()},true);
+ document.addEventListener('visibilitychange',()=>{if(wants)music()});
+ const knob=$('sound');function volume(){knob.setAttribute('aria-pressed',!FX||FX.on())}knob.onclick=()=>{const on=!FX?.on();FX?.set(on);volume();setMusic(on);sfx('toggle')};volume();
 
  // Full size view
  const viewer=$('viewer');let big=0;
@@ -154,13 +163,13 @@
   const el=document.activeElement;if(slides.includes(el)&&(k==='left'||k==='right')){el.value=+el.value+(k==='left'?-5:5);el.oninput();return}
   if(DIR[k])return move(k);
   if(viewer.open)return void({a:()=>document.activeElement.click(),b:()=>viewer.close(),y:()=>viewer.close(),lb:()=>$('vprev').click(),rb:()=>$('vnext').click(),lt:()=>$('vprev').click(),rt:()=>$('vnext').click()})[k]?.();
-  ({a:()=>document.activeElement!==document.body&&document.activeElement.click(),b:eject,y:open,lb:()=>insert((want+6)%7),rb:()=>insert((want+1)%7),lt:()=>step(-1),rt:()=>step(1)})[k]?.();
+  ({a:()=>document.activeElement!==document.body&&document.activeElement.click(),b:eject,x:()=>M&&setMusic(!M.playing),y:open,lb:()=>insert((want+6)%7),rb:()=>insert((want+1)%7),lt:()=>step(-1),rt:()=>step(1)})[k]?.();
  }
  const bare=()=>{delete document.body.dataset.pad;$('pad').hidden=true};
  function poll(now){
   pf=0;const p=[...navigator.getGamepads()].find(p=>p?.connected&&p.mapping==='standard');if(!p||document.hidden){last=null;bare();return}
   const b=i=>p.buttons[i]?.pressed||p.buttons[i]?.value>.5,[x=0,y=0,,ry=0]=p.axes,st=Math.hypot(x,y)>.6?(Math.abs(x)>Math.abs(y)?(x<0?'left':'right'):(y<0?'up':'down')):'';
-  const s={a:b(0),b:b(1),y:b(3),lb:b(4),rb:b(5),lt:b(6),rt:b(7),up:b(12)||st==='up',down:b(13)||st==='down',left:b(14)||st==='left',right:b(15)||st==='right'};
+  const s={a:b(0),b:b(1),x:b(2),y:b(3),lb:b(4),rb:b(5),lt:b(6),rt:b(7),up:b(12)||st==='up',down:b(13)||st==='down',left:b(14)||st==='left',right:b(15)||st==='right'};
   if(last){const k=Object.keys(s).find(k=>s[k]&&!last[k]);if(k||Math.abs(ry)>.2){document.body.dataset.pad='';$('pad').hidden=false}
    if(k){press(k);held=DIR[k]?k:'';again=now+380}else if(held&&s[held]&&now>again){press(held);again=now+130}else if(!s[held])held='';
    if(Math.abs(ry)>.2)scrollBy({top:ry*18,behavior:'instant'})}
