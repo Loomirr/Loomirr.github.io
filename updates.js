@@ -54,7 +54,10 @@ const dashboardPrefs = (() => {
    }
  }
  function init(){
-   $('leaf-news').querySelector('.topbar').insertAdjacentHTML('beforeend','<div class="news-tools"><span id="unread" hidden></span><a href="portfolio.html">Portfolio <span aria-hidden="true">›</span></a></div>');
+   $('leaf-news').querySelector('.topbar').insertAdjacentHTML('beforeend','<div class="news-tools"><span id="unread" hidden></span><a class="go-portfolio" href="portfolio.html"><i aria-hidden="true"></i>Portfolio <span aria-hidden="true">›</span></a></div>');
+   // A cartridge plugged into the edge of every blade. Clicking it runs the same boot sequence as any portfolio link.
+   $('strip').insertAdjacentHTML('afterend','<a class="cart-tab" href="portfolio.html" title="Portfolio (P)"><span class="cart-pins" aria-hidden="true"></span><span class="cart-label"><b>Portfolio</b></span><span class="cart-ribs" aria-hidden="true"></span></a>');
+   document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='p'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select')&&!document.querySelector('dialog[open]')){e.preventDefault();document.querySelector('.cart-tab').click()}});
    $('settings').onclick=()=>$('help').showModal();
    $('read-all').onclick=()=>{stories.forEach((s,i)=>mark(i));$('notify').focus()};
    for(const [id,k] of [['notify','notify'],['auto-preview','preview'],['calm','calm']]){
