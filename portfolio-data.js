@@ -227,6 +227,14 @@ window.LOOMIRR_PORTFOLIO = {
           "address": "loomirr.dev/VIceStudio",
           "image": "assets/vice-studio-site-card.jpg",
           "text": "Slide in seven tapes to see the app, drag the before and after pictures and get the free Windows beta."
+        },
+        {
+          "name": "Batcomputer",
+          "kind": "Suit and vehicle workshop",
+          "href": "https://loomirr.dev/Batcomputer/",
+          "address": "loomirr.dev/Batcomputer",
+          "image": "assets/batcomputer-site-card.jpg",
+          "text": "A brick-built Batcomputer you can use. Press the keys, pull the lever and find downloads and simple guides."
         }
       ]
     }

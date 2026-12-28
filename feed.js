@@ -66,6 +66,15 @@ window.mediaFeed = {
 
 window.homeStories = [
   {
+    "id": "batcomputer-site",
+    "title": "Batcomputer website",
+    "source": "Batcomputer",
+    "link": "https://loomirr.dev/Batcomputer/",
+    "action": "Visit the Batcomputer site",
+    "image": "assets/batcomputer-site-card.jpg",
+    "description": "A brick-built Batcomputer you can use in your browser. Press the keys, pull the lever, and find downloads and simple guides. Unofficial fan tool."
+  },
+  {
     "id": "vice-studio-site",
     "title": "VIce Studio website",
     "source": "VIce Studio",

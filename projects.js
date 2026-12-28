@@ -11,7 +11,7 @@ window.LOOMIRR_PORTFOLIO.projects = [
     "thumbnail": "assets/bb22ba4165c4c229.webp",
     "fit": "contain",
     "summary": "Build playable suits for LEGO Batman: Legacy of the Dark Knight. Preview individual parts in 3D, adjust their materials, then package a mod for installation.",
-    "documentation": "https://loomirr.dev/Batcomputer/",
+    "documentation": "https://loomirr.dev/Batcomputer/docs/",
     "quickDocs": true,
     "linkLabel": "Source",
     "gallery": [

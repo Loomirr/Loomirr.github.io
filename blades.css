@@ -767,3 +767,4 @@ body:not(.with-pad) .legend-button[data-legend=back] span{opacity:1}
  #leaf-sites .split-row:not(.chosen),#leaf-sites .newsart{color:#effffb;text-shadow:0 1px 2px #012b2a;background:linear-gradient(135deg,#04403ebf,#033432b3)}
  #leaf-sites .newsart img{object-fit:contain}.site-address{font-size:15px;margin:0 0 6px}
 }
+@media(min-width:821px),(orientation:landscape){#leaf-news .bulletin:has(:nth-child(5)) .split-row{height:6.15cqw;font-size:1.56cqw}#leaf-news .bulletin:has(:nth-child(5)) img{width:6.7cqw;height:4.05cqw}}

@@ -16,7 +16,7 @@ window.loomirrUsage=(()=>{
    const a=e.target.closest('a[href]');
    if(!a)return;
    if(a.origin===location.origin&&a.pathname==='/portfolio.html'){count('portfolio','site',10);return}
-   if(a.matches('[data-download],[data-docs]')||a.href==='https://loomirr.dev/Batcomputer/'){
+   if(a.matches('[data-download],[data-docs]')||a.href==='https://loomirr.dev/Batcomputer/docs/'){
      const project=a.href.includes('/Batcomputer/')?'batcomputer':a.href.toLowerCase().includes('/vicestudio/')?'vice':null;
      if(project)count(a.hasAttribute('data-download')?'download':'docs',project,10);
    }else if(a.hostname==='github.com')count('github','site',10);
