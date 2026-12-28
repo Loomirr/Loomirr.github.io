@@ -19,8 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.webp">
 <link rel="preload" as="image" href="assets/art-cover-line.webp">
-<link rel="stylesheet" href="site.css?v=night1">
-<script src="sounds.js?v=night1" defer></script><script src="music.js?v=night1" defer></script><script src="site.js?v=night1" defer></script>
+<link rel="stylesheet" href="site.css?v=night2">
+<script src="sounds.js?v=night2" defer></script><script src="music.js?v=night2" defer></script><script src="site.js?v=night2" defer></script>
 </head>
 <body>
 <a class="skip" href="#start">Skip to setup</a>
@@ -136,7 +136,7 @@
  </div>
 </footer>
 <dialog id="viewer" aria-label="Screenshot"><img id="large" src="data:," alt="" width="1600" height="923"><div class="vbar"><p id="vcap"></p><button type="button" class="btn" id="vprev">Previous</button><button type="button" class="btn" id="vnext">Next</button><button type="button" class="btn hot" id="vclose">Close</button></div></dialog>
-<button type="button" class="tune" id="tune" aria-pressed="false" aria-label="Music, Night Drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5v10.1a3.6 3.6 0 1 0 2 3.2V9l7-1.6v5.2a3.6 3.6 0 1 0 2 3.2V2z"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Night Drive</b></button>
+<div class="tune" id="tune" role="group" aria-label="Music, Night Drive"><button type="button" id="mplay" aria-label="Play music"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4.5v15L20 12z"/><path class="hold" d="M6 5h4.2v14H6zM13.8 5H18v14h-4.2z"/></svg></button><button type="button" id="mstop" aria-label="Stop music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></button><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Night Drive</b><input type="range" id="mvol" min="0" max="40" value="8" aria-label="Music volume"></div>
 <div class="pad" id="pad" hidden><span><i style="--c:#3fae35">A</i>Select</span><span><i style="--c:#d23b30">B</i>Eject</span><span><i style="--c:#d99a14">Y</i>Enlarge</span><span><i class="lb">LB</i><i class="lb">RB</i>Tapes</span><span><i class="lb">LT</i><i class="lb">RT</i>Screens</span><span><i style="--c:#2f7fd6">X</i>Music</span></div>
 <script src="../visits.js?v=1" data-page="vice"></script>
 </body>

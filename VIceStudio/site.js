@@ -110,14 +110,17 @@
  }
  $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('eject').onclick=()=>tape<0?insert(0):eject();
  $('play').onclick=()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/1ANmg1GoeOk?autoplay=1&rel=0';f.title='VIce Studio trailer';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';$('film').replaceChildren(f);$('film').hidden=false;$('poster').hidden=true;vfd('Trailer','Playing');film=true;music();f.focus()};
- // Night Drive, played live by the dashboard's music engine. Shares its on/off and volume settings.
- const M=window.LoomirrMusic,tune=$('tune'),keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};let wants=keep('loomirr:music')!=='off',film=false;
- if(M){M.select('night');M.volume((keep('loomirr:music-volume')??16)/100);M.on(()=>tune.setAttribute('aria-pressed',M.playing))}else tune.hidden=true;
+ // Night Drive, played live by the dashboard's music engine. This site keeps its own on/off and volume.
+ const M=window.LoomirrMusic,tune=$('tune'),mvol=$('mvol'),keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};let wants=keep('loomirr:vice-music')!=='off',film=false;
+ const loud=()=>{M?.volume(mvol.value/100);mvol.style.setProperty('--v',mvol.value/mvol.max*100+'%')};
+ if(M){M.select('night');mvol.value=keep('loomirr:vice-volume')??8;loud();M.on(()=>{const on=M.playing;tune.toggleAttribute('data-on',on);$('mplay').setAttribute('aria-label',on?'Pause music':'Play music')})}else tune.hidden=true;
  const music=()=>{if(!M)return;if(wants&&!film&&!document.hidden)M.start().then(()=>{if(!wants||film||document.hidden)M.stop()},()=>{});else M.stop()};
- function setMusic(on){wants=on;keep('loomirr:music',on?'on':'off');music()}
- tune.onclick=()=>setMusic(!M.playing);
- // Browsers only allow sound after a click, tap or key, so the first one starts it.
- for(const type of ['pointerup','click','keydown'])addEventListener(type,e=>{if(wants&&!film&&M&&!M.playing&&!e.target.closest?.('#tune,#sound,#play'))music()},true);
+ function setMusic(on){wants=on;keep('loomirr:vice-music',on?'on':'off');music()}
+ // Pause keeps its place. Stop goes back to the start of the song.
+ $('mplay').onclick=()=>setMusic(!M.playing);$('mstop').onclick=()=>{setMusic(false);M.select('night')};mvol.oninput=()=>{loud();keep('loomirr:vice-volume',mvol.value)};
+ // Try right away. Browsers that hold sound back until a click, tap or key start on the first one.
+ music();
+ for(const type of ['pointerdown','pointerup','click','keydown'])addEventListener(type,e=>{if(wants&&!film&&M&&!M.playing&&!e.target.closest?.('#tune,#sound,#play'))music()},true);
  document.addEventListener('visibilitychange',()=>{if(wants)music()});
  const knob=$('sound');function volume(){knob.setAttribute('aria-pressed',!FX||FX.on())}knob.onclick=()=>{const on=!FX?.on();FX?.set(on);volume();setMusic(on);sfx('toggle')};volume();
 
@@ -143,7 +146,7 @@
  addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase(),side=k==='arrowright'?1:k==='arrowleft'?-1:0;
   if(viewer.open){if(side){enlarge(big+side);sfx('move')}return}
-  if((slides.includes(e.target)||e.target.type==='radio')&&side)return;const on=btns.indexOf(document.activeElement);
+  if((slides.includes(e.target)||e.target===mvol||e.target.type==='radio')&&side)return;const on=btns.indexOf(document.activeElement);
   if(side&&on>=0){e.preventDefault();btns[(on+side+7)%7].focus();sfx('move')}
   else if(side)step(side);
   else if(/^[1-7]$/.test(k)&&tape!==k-1)insert(k-1);
@@ -160,7 +163,7 @@
   if(best){best.focus();best.scrollIntoView({block:'nearest',behavior:still.matches?'auto':'smooth'});sfx('move')}
  }
  function press(k){
-  const el=document.activeElement;if(slides.includes(el)&&(k==='left'||k==='right')){el.value=+el.value+(k==='left'?-5:5);el.oninput();return}
+  const el=document.activeElement;if((slides.includes(el)||el===mvol)&&(k==='left'||k==='right')){el.value=+el.value+(k==='left'?-5:5);el.oninput();return}
   if(DIR[k])return move(k);
   if(viewer.open)return void({a:()=>document.activeElement.click(),b:()=>viewer.close(),y:()=>viewer.close(),lb:()=>$('vprev').click(),rb:()=>$('vnext').click(),lt:()=>$('vprev').click(),rt:()=>$('vnext').click()})[k]?.();
   ({a:()=>document.activeElement!==document.body&&document.activeElement.click(),b:eject,x:()=>M&&setMusic(!M.playing),y:open,lb:()=>insert((want+6)%7),rb:()=>insert((want+1)%7),lt:()=>step(-1),rt:()=>step(1)})[k]?.();
