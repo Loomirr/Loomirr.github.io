@@ -142,6 +142,8 @@ const mediaLibrary=(()=>{
    if(m.back)return back();
    if(m.children)return m.children.length?navigate(m.folder,1):viewer({...m,description:'No features have been posted yet.'});
    if(m.story!==undefined)dashboardPrefs.mark(m.story);
+   if(m.link)return location.assign(m.link);
+   if(m.player)return window.LoomirrPlayer?.mini(true);
    if(m.album!==undefined&&!LoomirrNews.parseVideo(m.video))return showTour(m.album,m.slide||0);
    viewer(m);
  });

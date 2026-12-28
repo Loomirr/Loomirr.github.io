@@ -66,11 +66,20 @@ window.mediaFeed = {
 
 window.homeStories = [
   {
+    "id": "vice-studio-site",
+    "title": "VIce Studio website",
+    "source": "VIce Studio",
+    "link": "VIceStudio/",
+    "action": "Visit the VIce Studio site",
+    "image": "assets/vice-studio-site-card.jpg",
+    "description": "VIce Studio has its own site. Slide in seven tapes to see the app, drag the before and after pictures, watch the trailer and get the free Windows beta."
+  },
+  {
     "id": "music-player",
     "title": "Loomirr music player",
     "source": "Site news",
     "player": true,
-    "image": "assets/loomirr-music-player.jpg",
+    "image": "assets/loomirr-music-core.jpg",
     "description": "Play our original tracks, add your own music or paste a YouTube link, with three visualizers that move to the beat. Songs you add stay on your device. Open it from the music tab here or on the portfolio."
   },
   {
