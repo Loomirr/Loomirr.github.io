@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-src https://www.youtube-nocookie.com">
+<title>VIce Studio · GTA VI story save editor</title>
+<meta name="description" content="A free story mode save editor for GTA VI on PS5 and Xbox. Runs on Windows. Respray cars, build outfits and swap looks. Every edit goes into a copy.">
+<meta name="theme-color" content="#1d0f3a">
+<meta property="og:title" content="VIce Studio">
+<meta property="og:description" content="A free story mode save editor for GTA VI on PS5 and Xbox. Early Windows beta out now.">
+<link rel="canonical" href="https://loomirr.dev/VIceStudio/">
+<meta property="og:url" content="https://loomirr.dev/VIceStudio/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://loomirr.dev/VIceStudio/assets/card.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VIce Studio over painted art of Lucia aiming a gold pistol at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.webp">
+<link rel="preload" as="image" href="assets/art-cover-line.webp">
+<link rel="stylesheet" href="site.css">
+<script src="sounds.js" defer></script><script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#start">Skip to setup</a>
+<main>
+<section class="cover" id="top">
+ <div class="world" id="cover" data-art="cover" style="--fx:1;--fy:.3"><div class="plate"><img class="scene" src="assets/art-cover-scene.webp" width="2560" height="1440" alt=""><i class="cast" aria-hidden="true"></i><h1><img src="assets/logo-vice.webp" width="3100" height="700" alt="VIce Studio"><img src="assets/logo-off.webp" width="3100" height="700" alt=""><img class="neon" src="assets/logo-on.webp" width="3100" height="700" alt=""></h1><img class="cut" src="assets/art-cover-cut.webp" width="2720" height="1530" alt="Lucia with red hair and round sunglasses, aiming a gold pistol"><canvas aria-hidden="true"></canvas></div></div>
+ <header class="wrap bar"><a class="home" href="https://loomirr.dev/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Loomirr.dev</a><nav aria-label="Main"><a href="#tapes">Tapes</a><a href="#start">Setup</a><a href="#faq">Questions</a><a href="https://github.com/Loomirr/VIceStudio">GitHub</a></nav></header>
+ <div class="wrap pitch">
+  <p class="line">A free GTA&nbsp;VI story save editor for PS5 and Xbox. Fresh paint, new fits, a different face.</p>
+  <a class="btn hot get" href="https://github.com/Loomirr/VIceStudio/releases/latest">Download beta</a>
+  <p class="meta">Version 0.16.37 for Windows, 72&nbsp;MB</p>
+ </div>
+</section>
+
+<section class="player" id="tapes">
+ <div class="world" id="stage"><div class="plate"><img class="scene" id="scene" src="data:," alt=""><img class="cut" id="cut" src="data:," alt=""><canvas aria-hidden="true"></canvas></div></div>
+ <div class="wrap"><div class="rack">
+  <h2>Pick a tape</h2>
+  <div class="tv" id="tv">
+   <div class="glass" id="glass">
+    <img id="pic" src="assets/screen-overview.webp" width="1600" height="923" alt="VIce Studio, save overview">
+    <div class="blank" id="blank" hidden><b>No tape</b><span>Pick one from the shelf</span></div>
+    <div class="poster" id="poster" hidden><img class="back" src="assets/band-city.webp" alt=""><button type="button" class="btn hot" id="play">Play trailer</button><span>Loads from YouTube</span></div>
+    <div id="film" hidden></div>
+    <canvas id="snow" width="160" height="92" aria-hidden="true"></canvas>
+    <button type="button" class="grow" id="grow"><span>Enlarge</span></button>
+   </div>
+   <div class="deck">
+    <div class="slot" id="slot"><span class="edge" id="edge"><b></b></span></div>
+    <canvas class="vfd" id="vfd" width="396" height="132" aria-hidden="true"></canvas>
+    <div class="keys">
+     <button type="button" id="prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5v14L6 12z"/></svg></button>
+     <button type="button" id="next" aria-label="Next screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7z"/></svg></button>
+     <button type="button" id="eject" aria-label="Eject tape"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 9H4zM4 17h16v3H4z"/></svg></button>
+     <button type="button" id="sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    </div>
+   </div>
+  </div>
+  <p class="now" id="now" aria-live="polite"><b>Save overview.</b> <span>Review Lucia and Jason side by side, check story progress and see which slot is open before making changes.</span></p>
+  <div class="shelf" id="shelf" role="group" aria-label="Tapes"></div>
+  <p class="fine">These screens are from version 1.0, still in development. The current beta looks different and may not have everything shown.</p>
+ </div></div>
+</section>
+
+<section class="safe" id="safe">
+ <div class="wrap two"><h2>Your original save stays put</h2><div><p class="big">Pick one slot and edit it. When you export, VIce writes that slot to a separate copy.</p><p>Back up your full save set first, and test in a spare manual slot. Sending a save back to your console can replace the whole GTA&nbsp;VI save set.</p></div></div>
+ <div class="wrap">
+  <div class="split photo" id="split">
+   <img id="after" src="assets/ba-thrax-after.webp" width="1920" height="1080" alt="After: a Thrax in gold" loading="lazy">
+   <div class="left"><img id="before" src="assets/ba-thrax-before.webp" width="1920" height="1080" alt="Before: the same Thrax in black with a blue livery" loading="lazy"></div>
+   <span class="tag l">Before</span><span class="tag r">After</span><i class="bar2" aria-hidden="true"></i>
+   <input type="range" id="slide" min="0" max="100" value="50" step="1" aria-label="Compare before and after">
+  </div>
+  <div class="picks" id="picks" role="group" aria-label="Before and after pictures"><button type="button" aria-pressed="true">Thrax</button><button type="button" aria-pressed="false">Growler</button><button type="button" aria-pressed="false">Jason</button><p id="picked" aria-live="polite">New paint and livery.</p></div>
+ </div>
+</section>
+
+<section class="start" id="start">
+ <div class="wrap">
+  <div class="head"><h2>Set it up</h2>
+   <fieldset class="console"><legend>Your console</legend><label><input type="radio" name="console" id="ps5" checked><span>PS5</span></label><label><input type="radio" name="console" id="xbox"><span>Xbox</span></label></fieldset></div>
+  <div class="two top">
+   <ol class="steps">
+    <li><b>Download and open it</b><span>Extract the ZIP and run VIce&nbsp;Studio.exe. There is nothing to install.</span></li>
+    <li><b>Try a sample save</b><span>The samples are made up, so you can poke around without touching your own game.</span></li>
+    <li><b>Get your saves</b><span class="ps">Download and decrypt them with <a href="https://github.com/earthonion/GarlicTransfer/releases">GarlicTransfer</a>, then pick your slot by mission and time.</span><span class="xb">Sign in to the Xbox app on your PC, download your saves in VIce, then pick your slot.</span></li>
+    <li><b>Edit and export</b><span class="ps">Change what you like, then export the slot as a copy.</span><span class="xb">Change what you like, then choose Prepare for Xbox. It keeps a backup of the original.</span></li>
+    <li><b class="ps">Send it to your PS5</b><b class="xb">Send it to your Xbox</b><span class="ps">GarlicTransfer encrypts the copy and sends it to your console.</span><span class="xb">Send the copy from VIce. Your Xbox syncs it from the cloud.</span></li>
+   </ol>
+   <div class="need">
+    <h3>What you need</h3>
+    <dl><div><dt>PC</dt><dd>64-bit Windows</dd></div><div><dt>Console</dt><dd class="ps">PlayStation&nbsp;5</dd><dd class="xb">Xbox Series X or S</dd></div><div><dt>Saves</dt><dd>GTA&nbsp;VI story mode</dd></div><div><dt>Transfers</dt><dd class="ps">GarlicTransfer</dd><dd class="xb">Xbox app on your PC</dd></div></dl>
+    <p class="fine xb note">Xbox transfers in VIce come with version 1.0.</p>
+    <div class="actions"><a class="btn hot" href="https://github.com/Loomirr/VIceStudio/releases/latest">Download beta</a><a class="btn" href="https://github.com/Loomirr/VIceStudio#readme">Full guide</a></div>
+    <p class="fine">Windows may warn you because the app isn’t signed. Only download it from GitHub, and compare the checksum if you want to be sure.</p>
+    <button type="button" class="hash" id="hash" data-hash="0cbaf164d5797712f7f1c7341c7189c298d9d47d93c884cc0b486f8271452d92"><span>Copy SHA-256 for 0.16.37</span></button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="soon" id="soon">
+ <div class="split sketch">
+  <div class="art"><img class="scene" src="assets/art-truffade-scene.webp" width="1600" height="900" alt="" loading="lazy"><img class="cut" src="assets/art-truffade-cut.webp" width="2560" height="1440" alt="A gold Thrax in a painted sunset street" loading="lazy"></div>
+  <div class="left"><div class="art"><img src="assets/art-truffade-line.webp" width="1600" height="900" alt="" loading="lazy"></div></div>
+  <i class="bar2" aria-hidden="true"></i><input type="range" id="slide2" min="44" max="100" value="66" step="1" aria-label="Color in the pencil drawing">
+ </div>
+ <div class="wrap"><div>
+  <h2>Coming in version 1.0</h2>
+  <ul><li>Share a saved outfit with a code</li><li>See a sample of every paint, finish and tint</li><li>Track story progress, homes and garages</li><li>Update VIce from its own settings</li></ul>
+  <a class="more" href="https://github.com/Loomirr/VIceStudio/blob/main/CHANGELOG.md">Read the full changelog</a>
+ </div></div>
+</section>
+
+<section class="faq" id="faq">
+ <div class="wrap two top">
+  <h2>Questions</h2>
+  <div>
+   <details><summary>Is it really free?</summary><p>Yes. The source is on <a href="https://github.com/Loomirr/VIceStudio">GitHub</a> under the GPL v3 license.</p></details>
+   <details><summary>Does it work with online saves?</summary><p>No. VIce Studio edits story mode saves only.</p></details>
+   <details><summary>Do I need a modded console?</summary><p>No. PS5 saves move with GarlicTransfer, and Xbox saves move through the Xbox app on your PC. If you use GarlicTransfer’s remote workers, they receive the save you send.</p></details>
+   <details><summary>A character look only half loaded. What now?</summary><p>Character looks are experimental. Try loading the same slot again.</p></details>
+   <details><summary>Where do I report a bug?</summary><p>Open an issue on <a href="https://github.com/Loomirr/VIceStudio/issues">GitHub</a>. Say what you changed and what happened, and leave out your saves and personal info.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <img class="band" src="assets/band-city.webp" width="2000" height="1125" alt="" loading="lazy">
+ <div class="wrap">
+  <div class="foot"><img src="assets/wordmark.webp" width="1240" height="280" alt="VIce Studio" loading="lazy"><nav aria-label="Footer"><a href="https://loomirr.dev/">Loomirr.dev</a><a href="https://github.com/Loomirr/VIceStudio">GitHub</a><a href="https://www.youtube.com/watch?v=1ANmg1GoeOk">Trailer</a><a href="https://github.com/Loomirr/VIceStudio/blob/main/CREDITS.md">Credits</a></nav></div>
+  <p class="fine">VIce Studio is a fan project by Loomirr. It isn’t made or approved by Rockstar Games, Take-Two or Sony. GTA&nbsp;VI and its imagery belong to Rockstar Games and Take-Two Interactive.</p>
+ </div>
+</footer>
+<dialog id="viewer" aria-label="Screenshot"><img id="large" src="data:," alt="" width="1600" height="923"><div class="vbar"><p id="vcap"></p><button type="button" class="btn" id="vprev">Previous</button><button type="button" class="btn" id="vnext">Next</button><button type="button" class="btn hot" id="vclose">Close</button></div></dialog>
+<div class="pad" id="pad" hidden><span><i style="--c:#3fae35">A</i>Select</span><span><i style="--c:#d23b30">B</i>Eject</span><span><i style="--c:#d99a14">Y</i>Enlarge</span><span><i class="lb">LB</i><i class="lb">RB</i>Tapes</span><span><i class="lb">LT</i><i class="lb">RT</i>Screens</span></div>
+</body>
+</html>
