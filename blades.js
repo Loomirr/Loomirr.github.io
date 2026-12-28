@@ -178,7 +178,7 @@ function newsMenu(){
    const target=n>=0?'data-gallery="'+index+'" data-slide="'+n+'"':'data-jump="'+workIndex+'"';
    const video=LoomirrNews.parseVideo(story.video);
    const label=h(story.source||story.project);
-   return '<button class="split-row" data-news="'+i+'" '+target+(video?' data-watch aria-haspopup="dialog"':'')+'><img alt="" src="'+h(img)+'"><span><small>'+label+'</small>'+(solo?'':h(story.title))+'</span></button>';
+   return '<button class="split-row" data-news="'+i+'" '+target+(video?' data-watch aria-haspopup="dialog"':story.player?' data-player':'')+'><img alt="" src="'+h(img)+'"><span><small>'+label+'</small>'+(solo?'':h(story.title))+'</span></button>';
  }).join('');
  return '<div class="split-menu'+(solo?' single-post':'')+'"><div class="split-list bulletin">'+rows+'</div></div>'+
  '<article class="split-note newsart" aria-live="polite"><div class="note-art"></div><h2></h2><p></p></article>'+
@@ -895,7 +895,7 @@ function choose(row){
    note.scrollTop=0;art.replaceChildren(row.querySelector('img').cloneNode());
    art.classList.toggle('banner',!story.project);
    note.querySelector('h2').textContent=story.title;
-   const action=story.project?'View '+story.project+' gallery':'Open project library';
+   const action=story.player?'Open the music player':story.project?'View '+story.project+' gallery':'Open project library';
    const video=row.hasAttribute('data-watch');
    mediaLibrary.storyPreview(note,story,()=>row.click());
    note.querySelector('.story-related')?.remove();
@@ -967,6 +967,7 @@ strip.addEventListener('click',e=>{
  if(b.matches('#leaf-news .library-tray')){b.closest('.leaf').querySelector('.chosen')?.click();return}
  if(b.hasAttribute('data-news')){
    dashboardPrefs.mark(+b.dataset.news);
+   if(b.hasAttribute('data-player')){window.LoomirrPlayer?.mini(true);return}
    if(b.hasAttribute('data-watch'))return mediaLibrary.viewer(window.homeStories[b.dataset.news]);
  }
  if(b.dataset.gallery!==undefined){showTour(+b.dataset.gallery,+b.dataset.slide);return}
@@ -1106,7 +1107,8 @@ function audioLabels(){
 }
 audioLabels();
 function ambience(){
- if(!wantsMusic||document.hidden||document.querySelector('.story-player[open]')){score?.stop();return}
+ // Once you have opened the music player, music keeps going in the background.
+ if(!wantsMusic||(document.hidden&&!window.LoomirrPlayer?.listening)||document.querySelector('.story-player[open]')){score?.stop();return}
  musicButton.textContent='Music on';
  score?.scene(sections[selected].id);
  score?.start().catch(()=>{musicButton.textContent='Play music'});
@@ -1163,6 +1165,7 @@ function pressControl(el){
 
 function runPad(key){
  usage.count('gamepad');
+ if(window.LoomirrPlayer?.pad(key))return;
  const player=document.querySelector('.library-player[open]');
  if(player){
   if(key==='b'||key==='start')player.close();
@@ -1271,7 +1274,7 @@ function readPad(now){
    const axis=Math.abs(x)>Math.abs(y)?(x<0?'left':'right'):(y<0?'up':'down');
    if(Math.max(Math.abs(x),Math.abs(y))>(prev?.dir===axis ? .38 : .62))dir=axis;
   }
-  const buttons={start:held(9),b:held(1),a:held(0),x:held(2),y:held(3)};
+  const buttons={start:held(9),view:held(8),b:held(1),a:held(0),x:held(2),y:held(3)};
   const next={at:now,buttons,dir,repeat:now+380,armed:prev?.armed||(!dir&&!Object.values(buttons).some(Boolean))};
   controllers.set(pad.index,next);
   if(!prev?.armed)continue;

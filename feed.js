@@ -66,6 +66,14 @@ window.mediaFeed = {
 
 window.homeStories = [
   {
+    "id": "music-player",
+    "title": "Loomirr music player",
+    "source": "Site news",
+    "player": true,
+    "image": "assets/loomirr-music-player.jpg",
+    "description": "Play our original tracks, add your own music or paste a YouTube link, with three visualizers that move to the beat. Songs you add stay on your device. Open it from the music tab here or on the portfolio."
+  },
+  {
     "id": "vice-studio-trailer",
     "title": "VIce Studio trailer",
     "source": "VIce Studio",

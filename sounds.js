@@ -34,6 +34,7 @@ window.LoomirrSound=(()=>{
    pull:(c,o,t)=>air(c,o,t,{from:500,to:2300,glide:.14,peak:.08,attack:.07,length:.18,q:1.3}),
    seat:(c,o,t)=>{voice(c,o,t,{from:170,to:62,glide:.07,peak:.3,length:.13});air(c,o,t,{from:2400,to:900,glide:.03,peak:.13,length:.035,q:.8});voice(c,o,t+.2,{from:987.77,peak:.035,length:.06});voice(c,o,t+.27,{from:1318.5,peak:.035,length:.11})},
    eject:(c,o,t)=>{air(c,o,t,{from:1700,peak:.16,length:.025,q:1.5});voice(c,o,t,{from:92,to:210,glide:.08,peak:.16,length:.12});air(c,o,t+.05,{from:700,to:2500,glide:.14,peak:.09,attack:.05,length:.19,q:1.2});voice(c,o,t+.12,{from:783.99,peak:.03,length:.06});voice(c,o,t+.19,{from:523.25,peak:.03,length:.12})},
+   poke:(c,o,t,high=0)=>{const f=170+70*high;voice(c,o,t,{from:f,to:f*2.6,glide:.07,peak:.13,length:.13});voice(c,o,t+.075,{from:f*2.3,to:f*1.5,glide:.10,peak:.05,length:.16});air(c,o,t,{from:900,to:420,glide:.05,peak:.05,length:.05,q:.8})},
    row:(c,o,t,up=0)=>{voice(c,o,t,{from:up<0?700:620,to:up<0?760:560,glide:.03,peak:.05,length:.05});air(c,o,t,{from:4200,peak:.03,length:.012,q:1.5})},
    blade:(c,o,t,dir=1,index=2)=>{
      const pan=c.createStereoPanner();pan.pan.setValueAtTime(dir*.75,t);pan.pan.linearRampToValueAtTime(-dir*.6,t+.34);pan.connect(o);
@@ -77,7 +78,7 @@ window.LoomirrSound=(()=>{
    reveal:(c,o,t)=>{const h=hall(c,o);CHORD.forEach(f=>voice(c,h,t,{type:'triangle',from:f,peak:.022,attack:.04,length:1}));air(c,o,t+.15,{from:300,to:3800,glide:.6,peak:.07,attack:.4,length:.8,q:.9})}
  };
  // Balance between sounds, so nothing jumps out.
- const LEVEL={boot:.72,load:.95,reveal:1,seat:1.1,eject:1.2,open:1.2,pull:3,toggle:4,detent:2.6,batcomputer:2.4,'vice-studio':2,lumiere:1.3,press:1.8,row:1.7,blade:1.05,guide:1.3,intro:1,back:1.8,move:2.4};
+ const LEVEL={boot:.72,load:.95,reveal:1,seat:1.1,eject:1.2,open:1.2,pull:3,toggle:4,detent:2.6,batcomputer:2.4,'vice-studio':2,lumiere:1.3,press:1.8,poke:1.5,row:1.7,blade:1.05,guide:1.3,intro:1,back:1.8,move:2.4};
  function render(name,c,o,t,...rest){const level=c.createGain();level.gain.value=LEVEL[name];level.connect(o);kit[name](c,level,t,...rest)}
  let ctx,out;
  function ready(){

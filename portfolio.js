@@ -421,6 +421,7 @@
    const seen=el=>{const b=el.getBoundingClientRect();return Math.min(b.bottom,innerHeight)-Math.max(b.top,0)};
    return articles.filter(a=>seen(a)>innerHeight*.3).sort((a,b)=>seen(b)-seen(a))[0];
  }
+ let viewing=false;
  const DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
  function press(name){
    if(viewer.open){
@@ -460,9 +461,11 @@
    const down=Object.keys(state).filter(k=>state[k]),scroll=curve(ry),tilt=curve(rx);
    lit(down.length?LAMP[down[0]]:scroll||tilt?'scroll':'');
    if(last){
-     const fresh=down.find(k=>!last[k]);
+     const fresh=down.find(k=>!last[k]),view=on(8);
+     if(view&&!viewing&&!viewer.open)window.LoomirrPlayer?.pad('view');viewing=view;
      if(fresh||scroll||tilt){document.body.dataset.gamepad='';hints.hidden=false;speak('pad')}
      if(window.LoomirrLoad.active){if(fresh)window.LoomirrLoad.skip();held=null}
+     else if(fresh&&window.LoomirrPlayer?.pad(fresh))held=null;
      else if(fresh){press(fresh);held=DIRS[fresh]?fresh:null;repeat=now+380}
      else if(held&&!state[held])held=null;
      else if(held&&now>repeat){press(held);repeat=now+115}
