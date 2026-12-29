@@ -113,7 +113,7 @@
  // Night Drive, played live by the dashboard's music engine. This site keeps its own on/off and volume.
  const M=window.LoomirrMusic,tune=$('tune'),mvol=$('mvol'),keep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};let wants=keep('loomirr:vice-music')!=='off',film=false;
  const loud=()=>{M?.volume(mvol.value/100);mvol.style.setProperty('--v',mvol.value/mvol.max*100+'%')};
- if(M){M.select('night');mvol.value=keep('loomirr:vice-volume')??8;loud();M.on(()=>{const on=M.playing;tune.toggleAttribute('data-on',on);$('mplay').setAttribute('aria-label',on?'Pause music':'Play music')})}else tune.hidden=true;
+ if(M){M.select('night');mvol.value=keep('loomirr:vice-volume')??15;loud();M.on(()=>{const on=M.playing;tune.toggleAttribute('data-on',on);$('mplay').setAttribute('aria-label',on?'Pause music':'Play music')})}else tune.hidden=true;
  const music=()=>{if(!M)return;if(wants&&!film&&!document.hidden)M.start().then(()=>{if(!wants||film||document.hidden)M.stop()},()=>{});else M.stop()};
  function setMusic(on){wants=on;keep('loomirr:vice-music',on?'on':'off');music()}
  // Pause keeps its place. Stop goes back to the start of the song.
